@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekibimiz - AKC Hukuk</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="components.js"></script>
+    <style>
+        /* Ekibimiz sayfası için özel stiller */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+            background-image: linear-gradient(to bottom, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .team-header {
+            position: relative;
+            background: linear-gradient(135deg, #1a365d 0%, #2a4a7d 100%);
+            color: white;
+            padding: 80px 20px 60px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .team-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+            filter: grayscale(100%);
+        }
+
+        .team-header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .team-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        .team-header p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.25rem;
+            opacity: 0.95;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .team-container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .team-intro {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .team-intro::before {
+            content: "AKC";
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 180px;
+            font-weight: 800;
+            color: rgba(26, 54, 93, 0.03);
+            font-family: 'Playfair Display', serif;
+            z-index: -1;
+            letter-spacing: 15px;
+        }
+
+        .team-intro h2 {
+            color: #1a365d;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .team-intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #1a365d, #4299e1);
+            border-radius: 3px;
+        }
+
+        .team-intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.15rem;
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        .team-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: relative;
+            padding: 10px 0;
+        }
+        
+        .team-categories::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(26, 54, 93, 0.2), transparent);
+        }
+        
+        .team-categories::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(26, 54, 93, 0.2), transparent);
+        }
+
+        .category-button {
+            background-color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            font-weight: 500;
+            color: #4a5568;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a365d, #4299e1);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+
+        .category-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            color: white;
+        }
+
+        .category-button:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .category-button.active {
+            background: linear-gradient(135deg, #1a365d, #4299e1);
+            color: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            background-color: white;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 250px;
+            border-left: 4px solid #1a365d;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .team-member::after {
+            content: none;
+        }
+
+        .member-image-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 250px;
+        }
+
+        .member-image-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(26, 54, 93, 0), rgba(26, 54, 93, 0.7));
+            z-index: 1;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .member-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: all 0.5s ease;
+        }
+
+        .team-member:hover .member-image {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .member-info {
+            padding: 25px;
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        .member-name {
+            font-size: 1.4rem;
+            color: #1a365d;
+            margin-bottom: 5px;
+            line-height: 1.3;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        .member-name:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #1a365d;
+        }
+
+        .member-title {
+            display: inline-block;
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            border-left: 2px solid #4299e1;
+            padding-left: 10px;
+        }
+
+        .member-bio {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .member-contact {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .member-contact a {
+            color: #1a365d;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+        }
+
+        .member-contact a:hover {
+            color: white;
+            background: #1a365d;
+            border-color: #1a365d;
+        }
+
+        @media (max-width: 992px) {
+            .team-header h1 {
+                font-size: 3rem;
+            }
+            
+            .team-intro h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 30px;
+            }
+            
+            .team-header {
+                padding: 60px 20px 40px;
+            }
+            
+            .team-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .team-intro h2 {
+                font-size: 2rem;
+            }
+            
+            .team-intro::before {
+                font-size: 120px;
+                top: -40px;
+            }
+            
+            .team-member {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .member-image-container {
+                width: 100%;
+                height: 220px;
+            }
+            
+            .member-info {
+                padding: 20px;
+            }
+            
+            .fade-in {
+                transition: opacity 0.6s ease, transform 0.6s ease;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Container -->
+    <div id="navbar-container"></div>
+
+    <!-- Ekip Başlık Bölümü -->
+    <div class="team-header">
+        <div class="team-header-content">
+            <h1 class="fade-in">Ekibimiz</h1>
+            <p class="fade-in">AKC Hukuk uzman kadrosuyla müvekkillerimize en yüksek kalitede hukuki hizmet sunmaktan gurur duyar. Her müvekkilimiz için özel çözümler geliştirerek, adalet ve başarıyı birlikte elde ediyoruz.</p>
+        </div>
+    </div>
+
+    <!-- Ana İçerik -->
+    <div class="team-container">
+        <div class="team-intro">
+            <h2 class="fade-in">Uzman Hukuk Kadromuz</h2>
+            <p class="fade-in">Deneyimli avukatlarımız ve danışmanlarımız, her biri kendi alanında uzmanlaşmış profesyonellerden oluşmaktadır. Müvekkillerimizin ihtiyaçlarını ön planda tutarak, karmaşık hukuki sorunları çözmek için buradayız.</p>
+        </div>
+
+        <div class="team-grid">
+            <!-- Ekip Üyesi 1 -->
+            
+
+            <!-- Ekip Üyesi 2 -->
+            <div class="team-member fade-in" data-category="ortak">
+                <div class="member-image-container">
+                    <img src="akc hukuk/alper3.png" alt="Avukat Alper Alagöz" class="member-image" style="object-position: center 20%;">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">Av.arb. ALPERTUNGA ALAGÖZ</h3>
+                    <div class="member-title">Kurucu Ortak</div>
+                    <p class="member-bio">2019 yılında avukatlık ruhsatını alan Alpertunga Alagöz; Sinerji, Örüm Örüm ve Ahd Hukuk bürolarında görev yaptıktan sonra, 2021'de Alagöz Hukuk'u kurarak serbest çalışmaya başlamıştır. 2024'te AKC Hukuk ve Danışmanlık ortaklığını kurmuştur.
+                    Ceza, icra, yabancılar, aile ve gayrimenkul hukuku alanlarında avukatlık; ticaret, iş, tüketici, sağlık ve sigorta hukuku alanlarında arabuluculuk yapmaktadır.</p>
+                    <div class="member-contact">
+                        <a href="mailto:alperalagoz@akchukuk.com"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ekip Üyesi 3 -->
+            <div class="team-member fade-in" data-category="kidemli">
+                <div class="member-image-container">
+                    <img src="akc hukuk/eren.png" alt="Avukat Eren Kır" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">Av. EREN KIR</h3>
+                    <div class="member-title">Kurucu Ortak</div>
+                    <p class="member-bio">Eren Kır, lise eğitimini İzmir Atatürk Lisesi’nde yatılı olarak tamamlamış, 2017 yılında İstanbul Üniversitesi Hukuk Fakültesi’nden mezun olmuştur. 2019 yılından bu yana avukatlık yapmakta, çeşitli sektörlerden ulusal ve uluslararası firmalara danışmanlık hizmeti sunmaktadır.</p>
+                    <div class="member-contact">
+                        <a href="mailto:eren@akchukuk.com"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-member fade-in" data-category="ortak">
+                <div class="member-image-container">
+                    <img src="akc hukuk/bugra.png" alt="Avukat Buğra Can" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">Av.arb. BUĞRA CAN</h3>
+                    <div class="member-title">Kurucu Ortak</div>
+                    <p class="member-bio">Buğra Can, 2013 yılında Muğla Anadolu Lisesi'nden, 2017 yılında ise tam burslu olarak Doğuş Üniversitesi Hukuk Fakültesi'nden mezun olmuştur. 2018 yılından bu yana İstanbul Barosu'na kayıtlı olarak avukatlık yapmaktadır. Evli ve bir kız çocuğu babasıdır.</p>
+                    <div class="member-contact">
+                        <a href="mailto:mubugracan@akchukuk.com"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ekip Üyesi 4 -->
+            
+
+            <!-- Ekip Üyesi 5 -->
+            
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <script>
+        // Kategori butonları için filtreleme işlevselliği
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.category-button');
+            const teamMembers = document.querySelectorAll('.team-member');
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            // Fade-in animasyonu
+            setTimeout(() => {
+                fadeElements.forEach((el, index) => {
+                    setTimeout(() => {
+                        el.classList.add('visible');
+                    }, index * 100);
+                });
+            }, 200);
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Aktif sınıfını tüm butonlardan kaldır
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    // Tıklanan butona aktif sınıfını ekle
+                    this.classList.add('active');
+                    
+                    // Seçilen kategoriyi al
+                    const selectedCategory = this.textContent.toLowerCase();
+                    
+                    // Ekip üyelerini filtrele
+                    teamMembers.forEach(member => {
+                        if (selectedCategory === 'tümü') {
+                            member.style.display = 'flex';
+                            setTimeout(() => {
+                                member.style.opacity = '1';
+                                member.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else if (selectedCategory === 'ortaklar' && member.dataset.category === 'ortak') {
+                            member.style.display = 'flex';
+                            setTimeout(() => {
+                                member.style.opacity = '1';
+                                member.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else if (selectedCategory === 'kıdemli avukatlar' && member.dataset.category === 'kidemli') {
+                            member.style.display = 'flex';
+                            setTimeout(() => {
+                                member.style.opacity = '1';
+                                member.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else if (selectedCategory === 'avukatlar' && member.dataset.category === 'avukat') {
+                            member.style.display = 'flex';
+                            setTimeout(() => {
+                                member.style.opacity = '1';
+                                member.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else if (selectedCategory === 'danışmanlar' && member.dataset.category === 'danisman') {
+                            member.style.display = 'flex';
+                            setTimeout(() => {
+                                member.style.opacity = '1';
+                                member.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            member.style.opacity = '0';
+                            member.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                member.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Sayfa ilk yüklendiğinde "Tümü" kategorisini aktif et
+            document.querySelector('.category-button.active').click();
+        });
+    </script>
+</body>
+</html> 

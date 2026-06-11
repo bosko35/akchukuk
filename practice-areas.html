@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faaliyet Alanları - AKC Hukuk</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="components.js"></script>
+    <style>
+        /* Faaliyet Alanları sayfası için özel stiller */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #fafafa;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .areas-header {
+            background-color: #1a365d;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .areas-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .areas-header p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .areas-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .areas-intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .areas-intro h2 {
+            color: #1a365d;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .areas-intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #1a365d;
+            box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.2);
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .area-card {
+            background-color: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 150px;
+            position: relative;
+            padding: 20px;
+        }
+
+        .area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .area-card span {
+            color: #1a365d;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 15px;
+            line-height: 1.4;
+        }
+
+        .area-card:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #1a365d;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .area-card:hover:before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+            gap: 20px;
+        }
+
+        .pagination-button {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            color: #1a365d;
+        }
+
+        .pagination-button:hover:not([disabled]) {
+            background: #1a365d;
+            color: white;
+            border-color: #1a365d;
+        }
+
+        .pagination-button:disabled {
+            background: #f1f1f1;
+            color: #bbb;
+            cursor: not-allowed;
+            border-color: #e2e8f0;
+        }
+
+        .pagination-info {
+            font-size: 1rem;
+            color: #555;
+            font-weight: 500;
+            padding: 0 10px;
+        }
+
+        @media (max-width: 768px) {
+            .areas-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .areas-header h1 {
+                font-size: 2rem;
+            }
+            
+            .areas-intro h2 {
+                font-size: 1.8rem;
+            }
+
+            .area-card {
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Container -->
+    <div id="navbar-container"></div>
+
+    <!-- Faaliyet Alanları Başlık Bölümü -->
+    <div class="areas-header">
+        <h1>Faaliyet Alanlarımız</h1>
+        <p>AKC Hukuk olarak geniş yelpazede uzman hukuki danışmanlık ve avukatlık hizmetleri sunmaktayız.</p>
+    </div>
+
+    <!-- Ana İçerik -->
+    <div class="areas-container">
+        <div class="areas-intro">
+            <h2>Uzmanlık Alanlarımız</h2>
+            <p>Hukuki ihtiyaçlarınız için aşağıdaki faaliyet alanlarından size uygun hizmeti bulabilir, detaylı bilgi için ilgili alana tıklayabilirsiniz.</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="Faaliyet alanı ara..." id="searchInput">
+        </div>
+
+        <div class="areas-grid" id="areasGrid">
+            <!-- Faaliyet alanları buraya JavaScript ile eklenecek -->
+        </div>
+
+        <div class="pagination-container">
+            <button class="pagination-button" id="prevPage">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span class="pagination-info" id="pageInfo">Sayfa 1 / 1</span>
+            <button class="pagination-button" id="nextPage">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+    
+    <script>
+        const areas = [
+            {name: 'Adli Bilişim Hukuku', url: 'areas/adli-bilisim-hukuku.html'},
+            {name: 'Aile Hukuku', url: 'areas/aile-hukuku.html'},
+            {name: 'Alternatif Finansman Hukuku', url: 'areas/alternatif-finansman-hukuku.html'},
+            {name: 'Arabuluculuk ve Alternatif Uyuşmazlık Çözümü', url: 'areas/arabuluculuk-ve-alternatif-uyusmazlik-cozumu.html'},
+            {name: 'Askeri Hukuk', url: 'areas/askeri-hukuk.html'},
+            {name: 'Avrupa Birliği Hukuku', url: 'areas/avrupa-birligi-hukuku.html'},
+            {name: 'Bankacılık ve Finans Hukuku', url: 'areas/bankacilik-ve-finans-hukuku.html'},
+            {name: 'Bilişim ve İnternet Hukuku', url: 'areas/bilisim-ve-internet-hukuku.html'},
+            {name: 'Bilişim ve Teknoloji Hukuku', url: 'areas/bilisim-ve-teknoloji-hukuku.html'},
+            {name: 'Blockchain ve Kripto Varlık Hukuku', url: 'areas/blockchain-ve-kripto-varlik-hukuku.html'},
+            {name: 'Borçlar Hukuku', url: 'areas/borclar-hukuku.html'},
+            {name: 'Ceza Hukuku', url: 'areas/ceza-hukuku.html'},
+            {name: 'Çevre ve İklim Hukuku', url: 'areas/cevre-ve-iklim-hukuku.html'},
+            {name: 'Deniz Hukuku', url: 'areas/deniz-hukuku.html'},
+            {name: 'Deniz ve Havacılık Hukuku', url: 'areas/deniz-ve-havacilik-hukuku.html'},
+            {name: 'Diplomatik ve Konsolosluk Hukuku', url: 'areas/diplomatik-ve-konsolosluk-hukuku.html'},
+            {name: 'Dron ve İnsansız Hava Araçları Hukuku', url: 'areas/dron-ve-insansiz-hava-araclari-hukuku.html'},
+            {name: 'E-ticaret Hukuku', url: 'areas/e-ticaret-hukuku.html'},
+            {name: 'Eğitim Hukuku', url: 'areas/egitim-hukuku.html'},
+            {name: 'Eğlence, Medya ve Telif Hukuku', url: 'areas/eglence-medya-ve-telif-hukuku.html'},
+            {name: 'Ekosistem ve Hayvan Hakları Hukuku', url: 'areas/ekosistem-ve-hayvan-haklari-hukuku.html'},
+            {name: 'Enerji Hukuku', url: 'areas/enerji-hukuku.html'},
+            {name: 'Fikri ve Sınai Mülkiyet Hukuku', url: 'areas/fikri-ve-sinai-mulkiyet-hukuku.html'},
+            {name: 'Fintech Hukuku', url: 'areas/fintech-hukuku.html'},
+            {name: 'Gastronomi ve Restoran Hukuku', url: 'areas/gastronomi-ve-restoran-hukuku.html'},
+            {name: 'Gayrimenkul ve Emlak Hukuku', url: 'areas/gayrimenkul-ve-emlak-hukuku.html'},
+            {name: 'Genetik ve Biyoteknoloji Hukuku', url: 'areas/genetik-ve-biyoteknoloji-hukuku.html'},
+            {name: 'Gıda Hukuku', url: 'areas/gida-hukuku.html'},
+            {name: 'Göç ve Sığınma Hukuku', url: 'areas/goc-ve-siginma-hukuku.html'},
+            {name: 'İcra ve İflas Hukuku', url: 'areas/icra-ve-iflas-hukuku.html'},
+            {name: 'İdare Hukuku', url: 'areas/idare-hukuku.html'},
+            {name: 'İmar Hukuku', url: 'areas/imar-hukuku.html'},
+            {name: 'İnsan Hakları Hukuku', url: 'areas/insan-haklari-hukuku.html'},
+            {name: 'İş Hukuku', url: 'areas/is-hukuku.html'},
+            {name: 'Kamu İhale Hukuku', url: 'areas/kamu-ihale-hukuku.html'},
+            {name: 'Kentsel Dönüşüm Hukuku', url: 'areas/kentsel-donusum-hukuku.html'},
+            {name: 'Kişisel Verilerin Korunması Hukuku', url: 'areas/kisisel-verilerin-korunmasi-hukuku.html'},
+            {name: 'Lojistik ve Ulaştırma Hukuku', url: 'areas/lojistik-ve-ulastirma-hukuku.html'},
+            {name: 'Maden ve Doğal Kaynaklar Hukuku', url: 'areas/maden-ve-dogal-kaynaklar-hukuku.html'},
+            {name: 'Medeni Hukuk', url: 'areas/medeni-hukuk.html'},
+            {name: 'Miras Hukuku', url: 'areas/miras-hukuku.html'},
+            {name: 'Mobbing Hukuku', url: 'areas/mobbing-hukuku.html'},
+            {name: 'Nükleer Enerji Hukuku', url: 'areas/nukleer-enerji-hukuku.html'},
+            {name: 'Özel Hukuk', url: 'areas/ozel-hukuk.html'},
+            {name: 'Rekabet Hukuku', url: 'areas/rekabet-hukuku.html'},
+            {name: 'Sağlık ve Tıp Hukuku', url: 'areas/saglik-ve-tip-hukuku.html'},
+            {name: 'Savunma Sanayi Hukuku', url: 'areas/savunma-sanayi-hukuku.html'},
+            {name: 'Sigorta Hukuku', url: 'areas/sigorta-hukuku.html'},
+            {name: 'Spor ve Eğlence Hukuku', url: 'areas/spor-ve-eglence-hukuku.html'},
+            {name: 'Şirketler Hukuku', url: 'areas/sirketler-hukuku.html'},
+            {name: 'Tahkim Hukuku', url: 'areas/tahkim-hukuku.html'},
+            {name: 'Tarım ve Hayvancılık Hukuku', url: 'areas/tarim-ve-hayvancilik-hukuku.html'},
+            {name: 'Telekomünikasyon Hukuku', url: 'areas/telekomunikasyon-hukuku.html'},
+            {name: 'Ticaret Hukuku', url: 'areas/ticaret-hukuku.html'},
+            {name: 'Tüketici Finansmanı Hukuku', url: 'areas/tuketici-finansmani-hukuku.html'},
+            {name: 'Tüketici Hukuku', url: 'areas/tuketici-hukuku.html'},
+            {name: 'Uluslararası Hukuk', url: 'areas/uluslararasi-hukuk.html'},
+            {name: 'Uluslararası Ticaret Hukuku', url: 'areas/uluslararasi-ticaret-hukuku.html'},
+            {name: 'Uluslararası Yatırım Hukuku', url: 'areas/uluslararasi-yatirim-hukuku.html'},
+            {name: 'Uzay ve Havacılık Hukuku', url: 'areas/uzay-ve-havacilik-hukuku.html'},
+            {name: 'Vergi Hukuku', url: 'areas/vergi-hukuku.html'},
+            {name: 'Yabancılar Hukuku', url: 'areas/yabancilar-hukuku.html'},
+            {name: 'Yapay Zeka ve Robot Hukuku', url: 'areas/yapay-zeka-ve-robot-hukuku.html'},
+            {name: 'Yenilenebilir Enerji Hukuku', url: 'areas/yenilenebilir-enerji-hukuku.html'}
+        ];
+
+        const ITEMS_PER_PAGE = 15;
+        let currentPage = parseInt(localStorage.getItem('currentPage')) || 1;
+        let lastSearchTerm = localStorage.getItem('lastSearchTerm') || '';
+
+        function createAreaCard(area) {
+            const link = document.createElement('a');
+            link.className = 'area-card';
+            link.href = area.url;
+            link.addEventListener('click', () => {
+                localStorage.setItem('currentPage', currentPage);
+                localStorage.setItem('lastSearchTerm', document.getElementById('searchInput').value);
+            });
+            const span = document.createElement('span');
+            span.textContent = area.name;
+            link.appendChild(span);
+            return link;
+        }
+
+        function displayAreas(filteredAreas = areas) {
+            const grid = document.getElementById('areasGrid');
+            grid.innerHTML = '';
+            
+            const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+            const endIndex = startIndex + ITEMS_PER_PAGE;
+            const currentAreas = filteredAreas.slice(startIndex, endIndex);
+            
+            currentAreas.forEach(area => {
+                grid.appendChild(createAreaCard(area));
+            });
+
+            updatePagination(filteredAreas.length);
+        }
+
+        function updatePagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+            const pageInfo = document.getElementById('pageInfo');
+            const prevButton = document.getElementById('prevPage');
+            const nextButton = document.getElementById('nextPage');
+
+            pageInfo.textContent = `Sayfa ${currentPage} / ${totalPages}`;
+            prevButton.disabled = currentPage === 1;
+            nextButton.disabled = currentPage === totalPages;
+
+            localStorage.setItem('currentPage', currentPage);
+        }
+
+        document.getElementById('prevPage').addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                displayAreas(getFilteredAreas());
+            }
+        });
+
+        document.getElementById('nextPage').addEventListener('click', () => {
+            const totalPages = Math.ceil(getFilteredAreas().length / ITEMS_PER_PAGE);
+            if (currentPage < totalPages) {
+                currentPage++;
+                displayAreas(getFilteredAreas());
+            }
+        });
+
+        function getFilteredAreas() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            return areas.filter(area => 
+                area.name.toLowerCase().includes(searchTerm)
+            );
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentPage = 1;
+            const searchTerm = e.target.value.toLowerCase();
+            localStorage.setItem('lastSearchTerm', searchTerm);
+            displayAreas(getFilteredAreas());
+        });
+
+        window.addEventListener('load', () => {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.value = lastSearchTerm;
+            displayAreas(getFilteredAreas());
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Bileşenleri yükle
+            loadNavbar();
+            loadFooter();
+        });
+    </script>
+</body>
+</html> 

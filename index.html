@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKC Hukuk - Güvenilir Hukuk Danışmanlığı</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="components.js"></script>
+    <style>
+        /* Global stiller */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Hero bölümü - ELIG Gürkaynak tarzı */
+        .hero-container {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            background-color: #fff;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .hero-left {
+            width: 50%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            z-index: 2;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            color: #1a365d;
+            margin-bottom: 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: #0f2543;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            max-width: 80%;
+            font-weight: 300;
+        }
+
+        .hero-values {
+            margin: 2rem 0;
+            padding-left: 0;
+        }
+
+        .hero-values li {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            color: #555;
+        }
+
+        .hero-values li:before {
+            content: "—";
+            color: #1a365d;
+            margin-right: 10px;
+            font-weight: 700;
+        }
+
+        .hero-right {
+            width: 50%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0.4) 0%, rgba(15,37,67,0.3) 100%);
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%) brightness(0.95);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: #1a365d;
+            color: white;
+            text-decoration: none;
+            border-radius: 0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin-top: 1rem;
+            border: none;
+        }
+
+        .cta-btn:hover {
+            background-color: #0f2543;
+            transform: translateY(-3px);
+        }
+
+        .transparent-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: transparent;
+            color: #1a365d;
+            text-decoration: none;
+            border: 2px solid #1a365d;
+            border-radius: 0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin-left: 1rem;
+        }
+
+        .transparent-btn:hover {
+            background-color: #1a365d;
+            color: white;
+        }
+
+        /* Çalışma alanları bölümü - profesyonel stil */
+        .section-title {
+            position: relative;
+            text-align: center;
+            font-size: 2.5rem;
+            color: #0f2543;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #1a365d;
+        }
+
+        .about-section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-section p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .services-section {
+            background-color: #f9f9f9;
+            padding: 100px 20px;
+        }
+
+        .services-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 70px;
+        }
+
+        .services-intro {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: white;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            height: auto;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-content {
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #0f2543;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .service-content p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .service-link {
+            display: inline-block;
+            color: #1a365d;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-link:hover {
+            color: #4299e1;
+        }
+
+        /* İstatistikler bölümü */
+        .stats-section {
+            padding: 100px 20px;
+            background-color: #1a365d;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: white;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Testimonials bölümü */
+        .testimonials-section {
+            padding: 100px 20px;
+            background-color: #fff;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: #f9f9f9;
+            padding: 40px;
+            position: relative;
+            box-shadow: none;
+            border-left: 3px solid #1a365d;
+        }
+
+        .testimonial-card:before {
+            content: open-quote;
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            font-size: 5rem;
+            color: rgba(26, 54, 93, 0.1);
+            font-family: Georgia, serif;
+            line-height: 0.1;
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #555;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            font-size: 1.05rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #1a365d;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CTA bölümü */
+        .cta-section {
+            padding: 100px 20px;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #0f2543;
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Responsive düzenlemeler */
+        @media (max-width: 992px) {
+            .hero-container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .hero-left, .hero-right {
+                width: 100%;
+            }
+
+            .hero-left {
+                padding: 80px 5% 60px;
+            }
+
+            .hero-right {
+                height: 50vh;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .services-grid,
+            .stats-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section,
+            .services-section,
+            .stats-section,
+            .testimonials-section,
+            .cta-section {
+                padding: 80px 20px;
+            }
+
+            .transparent-btn {
+                margin-left: 0;
+                margin-top: 15px;
+                display: block;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-container"></div>
+
+    <main>
+        <!-- Gürkaynak tarzı hero bölümü -->
+        <div class="hero-container">
+            <div class="hero-left">
+                <div class="hero-tagline">DÜRÜSTLÜK • ÇÖZÜM ODAKLILIK • BAĞLILIK</div>
+                <h1 class="hero-title">Güvenilir Hukuk Danışmanlığı</h1>
+                <p class="hero-subtitle">AKC Hukuk Bürosu, 2019 yılından bu yana müvekkillerine yüksek kalitede hukuki çözümler sunan bağımsız bir Türk hukuk bürosudur.</p>
+                
+                <ul class="hero-values">
+                    <li>Uluslararası standartlarda hukuki hizmet</li>
+                    <li>Tecrübeli ve uzman avukat kadrosu</li>
+                    <li>Farklı hukuk alanlarında kapsamlı danışmanlık</li>
+                </ul>
+                
+                <div>
+                    <a href="contact.html" class="cta-btn">BİZE ULAŞIN</a>
+                    <a href="about.html" class="transparent-btn">HAKKIMIZDA</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070&auto=format&fit=crop" alt="AKC Hukuk - Profesyonel Hukuk Bürosu">
+                </div>
+            </div>
+        </div>
+
+        <section class="about-section">
+            <h2 class="section-title">AKC Hukuk Hakkında</h2>
+            <p>2019 yılından bu yana müvekkillerimize en yüksek kalitede hukuki danışmanlık ve destek sağlıyoruz. Deneyimli avukat kadromuz ile ulusal ve uluslararası alanda birçok başarılı davayı sonuçlandırdık. Müvekkillerimizin menfaatlerini her zaman ön planda tutarak, karmaşık hukuki sorunlara çözüm odaklı yaklaşımlar geliştiriyoruz.</p>
+            <a href="about.html" class="service-link">DAHA FAZLA BİLGİ <i class="fas fa-arrow-right"></i></a>
+        </section>
+
+        <section class="services-section">
+            <div class="services-header">
+                <h2 class="section-title">Faaliyet Alanlarımız</h2>
+                <p class="services-intro">
+                    AKC Hukuk Bürosu, avukatlık ve hukuki danışmanlık hizmeti sunmakta olup, müvekkillerinin ihtiyaç duyduğu hukuki desteğin nitelikli şekilde temini için ülkemizdeki ve dünyadaki hukuki ve ekonomik gelişmeleri yakından takip ederek çalışmalarını sürdürmektedir.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" onclick="window.location.href='areas/ticaret-hukuku.html'">
+                    <div class="service-content">
+                        <h3>Ticaret Hukuku</h3>
+                        <p>Türkiye'de ve yurt dışında iş ve yatırım yapan müvekkillerimize yüksek kalitede hukuki hizmet sunarız. Ticari sözleşmeler, şirket birleşme ve devralmaları konularında geniş deneyim.</p>
+                        <a href="areas/ticaret-hukuku.html" class="service-link">Daha Fazla Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="window.location.href='areas/is-hukuku.html'">
+                    <div class="service-content">
+                        <h3>İş Hukuku</h3>
+                        <p>İş hukukunda işçi-işveren ilişkisinden kaynaklanan ihtilaflar kapsamında; şirketlerin insan kaynakları biriminin oluşturulmasını sağlarız. İş sözleşmeleri ve toplu iş hukuku konularında kapsamlı danışmanlık.</p>
+                        <a href="areas/is-hukuku.html" class="service-link">Daha Fazla Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="window.location.href='areas/idare-hukuku.html'">
+                    <div class="service-content">
+                        <h3>İdare Hukuku</h3>
+                        <p>Uygulama esnasında vatandaşın mağduriyetine neden olan hukuka aykırı idari eylem ve işlemlere sıklıkla rastlamaktayız. İdari davaların yürütülmesi ve idari işlemlere karşı hukuki koruma sağlama.</p>
+                        <a href="areas/idare-hukuku.html" class="service-link">Daha Fazla Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="window.location.href='areas/gayrimenkul-ve-emlak-hukuku.html'">
+                    <div class="service-content">
+                        <h3>Gayrimenkul Hukuku</h3>
+                        <p>Taşınmaz malların alım ve satımı, gayrimenkul finansmanı, inşaat, irtifak, ipotekle ilgili hakların tesis ve terkini gibi gayrimenkul hukukunu ilgilendiren tüm konularda danışmanlık ve dava hizmetleri.</p>
+                        <a href="areas/gayrimenkul-ve-emlak-hukuku.html" class="service-link">Daha Fazla Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="window.location.href='areas/miras-hukuku.html'">
+                    <div class="service-content">
+                        <h3>Miras Hukuku</h3>
+                        <p>Miras Hukuku, kişinin ölümü ile uygulama alanı bulan ve özel hukuk ilişkilerini içine alan bir kurallar bütünü olup, murisin mirasçılarının haklarını koruma ve terekeye ilişkin tüm işlemlerde danışmanlık.</p>
+                        <a href="areas/miras-hukuku.html" class="service-link">Daha Fazla Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="window.location.href='areas/aile-hukuku.html'">
+                    <div class="service-content">
+                        <h3>Aile Hukuku</h3>
+                        <p>Aile Hukuku toplumu oluşturan bireylerin kurdukları aile birliğinin sağlıklı ve mutlu bir şekilde devamı için kurulmuştur. Boşanma, velayet, nafaka ve mal rejimi konularında kapsamlı hukuki destek.</p>
+                        <a href="areas/aile-hukuku.html" class="service-link">Daha Fazla Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="practice-areas.html" class="cta-btn">TÜM FAALİYET ALANLARIMIZ</a>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 data-target="6">0</h3>
+                    <p>Yıllık Deneyim</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-target="2500">0</h3>
+                    <p>Başarılı Dava</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-target="63">0</h3>
+                    <p>Kurumsal Firma</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-target="1713">0</h3>
+                    <p>Uyuşmazlık Sayısı</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <div class="testimonials-header">
+                <h2 class="section-title">Müvekkillerimiz Ne Diyor?</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "AKC Hukuk Bürosu'nun profesyonel ekibi, şirketimizin karşılaştığı karmaşık hukuki sorunlara pratik ve etkili çözümler sundu. Özellikle ticaret hukuku alanındaki uzmanlıkları ve proaktif yaklaşımları ile beklentilerimizin ötesinde bir hizmet aldık."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-author-name">Yiğit M.</div>
+                        <div class="testimonial-author-title">Teknoloji Şirketi CEO'su</div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "Aile hukuku konusunda gösterdikleri hassasiyet ve profesyonellik için minnettarım. Zor bir süreçte hem hukuki hem de insani yaklaşımlarıyla yanımda oldular. Her aşamada şeffaf ve açık iletişim kurdular."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-author-name">Mahmut Sait A.</div>
+                        <div class="testimonial-author-title">Eğitim Danışmanı</div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "Şirket birleşme sürecimizde gösterdikleri uzmanlık ve stratejik yaklaşım sayesinde sorunsuz bir geçiş yaşadık. Uluslararası iş hukuku konusundaki deneyimleri ve çözüm odaklı yaklaşımları gerçekten etkileyici."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-author-name">Berk B.</div>
+                        <div class="testimonial-author-title">Finans Direktörü</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2 class="section-title">Hukuki Yardıma İhtiyacınız mı Var?</h2>
+                <p>Deneyimli avukat kadromuz, karmaşık hukuki sorunlarınıza çözümler üretmek için hazır. Ücretsiz ilk görüşme için bugün bize ulaşın.</p>
+                <a href="contact.html" class="cta-btn">İLETİŞİME GEÇİN</a>
+            </div>
+        </section>
+    </main>
+    
+    <div id="footer-container"></div>
+    
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Bileşenleri yükle
+            loadNavbar();
+            loadFooter();
+            
+            // Servis kartlarındaki bağlantılar için olay dinleyicileri
+            document.querySelectorAll('.service-link').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Tıklama olayının üst öğelere yayılmasını önle
+                });
+            });
+
+            // İstatistik sayacı animasyonunu başlat
+            const statsSection = document.querySelector('.stats-section');
+            const counters = document.querySelectorAll('.stats-section .stat-item h3');
+            let animated = false;
+
+            const observerOptions = {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.3 // %30 görünür olduğunda tetikle
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            const duration = 3000; // Animasyon süresi (ms) - Yavaşlatıldı
+                            const increment = target / (duration / 16); // Yaklaşık 60 fps için
+
+                            let current = 0;
+                            const updateCounter = () => {
+                                current += increment;
+                                if (current < target) {
+                                    counter.innerText = Math.ceil(current) + (counter.innerText.includes('%') ? '%' : '') + (counter.innerText.includes('+') || ['18', '2500', '63', '1713'].includes(counter.getAttribute('data-target')) ? '+' : '');
+                                    requestAnimationFrame(updateCounter);
+                                } else {
+                                    counter.innerText = target + (counter.innerText.includes('%') ? '%' : '') + (counter.innerText.includes('+') || ['18', '2500', '63', '1713'].includes(counter.getAttribute('data-target')) ? '+' : '');
+                                }
+                            };
+                            requestAnimationFrame(updateCounter);
+                        });
+                        animated = true; // Animasyon bir kere çalışsın
+                        observer.unobserve(statsSection); // Gözlemciyi durdur
+                    }
+                });
+            }, observerOptions);
+
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+        });
+    </script>
+</body>
+</html> 

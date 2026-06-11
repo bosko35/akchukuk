@@ -1,0 +1,6 @@
+.vscode/
+*.zip
+*.ps1
+rebuild_and_fix_areas.js
+*.js.map
+node_modules/

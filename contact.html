@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - AKC Hukuk</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="components.js"></script>
+    <style>
+        /* İletişim sayfası için özel stiller */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #fafafa;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .contact-header {
+            background-color: #1a365d;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .contact-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .contact-header p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 8px;
+            padding: 35px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-info:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h2 {
+            color: #1a365d;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .contact-info h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: #1a365d;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            color: #4a5568;
+        }
+
+        .info-item i {
+            width: 30px;
+            color: #1a365d;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .social-media {
+            margin-top: 30px;
+        }
+
+        .social-media h3 {
+            color: #1a365d;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .social-media-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-media-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #f8fafc;
+            color: #1a365d;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-media-links a:hover {
+            background: #1a365d;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 8px;
+            padding: 35px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-form:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .contact-form h2 {
+            color: #1a365d;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .contact-form h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: #1a365d;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1a365d;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input {
+            margin-top: 5px;
+            margin-right: 10px;
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .submit-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: #1a365d;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(26, 54, 93, 0.2);
+        }
+
+        .submit-button:hover {
+            background-color: #142c4c;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(26, 54, 93, 0.3);
+        }
+
+        .map-container {
+            grid-column: 1 / -1;
+            height: 400px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .faq-section {
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 8px;
+            padding: 35px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .faq-section h2 {
+            color: #1a365d;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .faq-section h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: #1a365d;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 20px;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: #1a365d;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .faq-answer {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .contact-header h1 {
+                font-size: 2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Container -->
+    <div id="navbar-container"></div>
+    
+    <!-- İletişim Başlık Bölümü -->
+    <div class="contact-header">
+        <h1>İletişim</h1>
+        <p>Hukuki danışmanlık ve destek için bizimle iletişime geçin.</p>
+    </div>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>İletişim Bilgileri</h2>
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>Atatürk Mah. Ataşehir Bulvarı
+                    42 Ada Gardenya 7/1 Blok Kat:18 Daire:108
+                    34758 Ataşehir, İstanbul</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone"></i>
+                <p>+90 (537) 910 40 49</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <p>info@akchukuk.com</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <p>Pazartesi - Cuma: 09:00 - 18:00</p>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>İletişim Formu</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Ad Soyad</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="department">Hukuk Alanı</label>
+                    <select id="department" name="department">
+                        <option value="">Seçiniz</option>
+                        <option value="is">İş Hukuku</option>
+                        <option value="sirketler">Şirketler Hukuku</option>
+                        <option value="gayrimenkul">Gayrimenkul Hukuku</option>
+                        <option value="tahkim">Tahkim Hukuku</option>
+                        <option value="ceza">Ceza Hukuku</option>
+                        <option value="aile">Aile Hukuku</option>
+                        <option value="other">Diğer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Konu</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Seçiniz</option>
+                        <option value="consultation">Hukuki Danışmanlık</option>
+                        <option value="appointment">Randevu Talebi</option>
+                        <option value="information">Bilgi Talebi</option>
+                        <option value="other">Diğer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mesajınız</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="kvkk" name="kvkk" required>
+                    <label for="kvkk">Kişisel verilerin korunması kanunu kapsamında bilgilerimin işlenmesine izin veriyorum.</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="newsletter" name="newsletter">
+                    <label for="newsletter">Hukuki gelişmeler ve etkinlikler hakkında bilgilendirme e-postaları almak istiyorum.</label>
+                </div>
+                <button type="submit" class="submit-button">Gönder</button>
+            </form>
+        </div>
+
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d757.5689087461539!2d29.123339698981775!3d40.9899057397413!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac7fd2d17c37d%3A0x8a44441bd6657b41!2sGARDENYA%207%2F1%20-%20A!5e0!3m2!1str!2str!4v1716129682675!5m2!1str!2str" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="faq-section">
+            <h2>Sıkça Sorulan Sorular</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">İlk görüşme için ücret alıyor musunuz?</div>
+                <div class="faq-answer">İlk tanışma görüşmemizde 30 dakikalık süre için herhangi bir ücret talep etmiyoruz. Bu görüşmede temel hukuki durumunuzu değerlendirip size nasıl yardımcı olabileceğimizi belirliyoruz.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Uzaktan danışmanlık hizmeti veriyor musunuz?</div>
+                <div class="faq-answer">Evet, telefon veya video konferans yoluyla uzaktan danışmanlık hizmeti vermekteyiz. İşleriniz için zaman kaybetmeden, bulunduğunuz yerden hukuki destek almanız mümkündür.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Farklı dillerde hizmet veriyor musunuz?</div>
+                <div class="faq-answer">Bünyemizde bulunan avukatlarımız İngilizce, Almanca ve Fransızca dillerinde hizmet vermektedir. Uluslararası işlemlerinizde size yardımcı olmaktan memnuniyet duyarız.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mesajınız alınmıştır. En kısa sürede size dönüş yapılacaktır.');
+            this.reset();
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Bileşenleri yükle
+            loadNavbar();
+            loadFooter();
+        });
+    </script>
+</body>
+</html> 
