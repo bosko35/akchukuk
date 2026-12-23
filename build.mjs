@@ -9,9 +9,9 @@ const foto='takim'
 const harita='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010!2d29.1282918!3d40.9932561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac98ae1e4f85f%3A0x2782fde50054100a!2sAKC%20Hukuk%20B%C3%BCrosu!5e0!3m2!1str!2str'
 const telh=t=>'tel:'+t.replace(/ /g,'')
 const ekip=[
- {id:'alagoz',h:'A',ad:'Alpertunga Alagöz',un:'Av. Arb.',mail:'alperalagoz@akchukuk.com',b:'Mesleğe 2019\'da başladı. Avukat olarak ceza, icra, yabancılar, aile ve gayrimenkul hukuku; arabulucu olarak ticaret, iş, tüketici, sağlık ve sigorta hukuku alanlarında çalışır.'},
- {id:'kir',h:'K',ad:'Eren Kır',un:'Av.',mail:'eren@akchukuk.com',b:'İstanbul Üniversitesi Hukuk Fakültesi\'nden 2017\'de mezun oldu. Mesleğe 2019\'da başladı.'},
- {id:'can',h:'C',ad:'Buğra Can',un:'Av. Arb.',mail:'mubugracan@akchukuk.com',b:'Doğuş Üniversitesi Hukuk Fakültesi\'nden 2017\'de mezun oldu. Mesleğe 2018\'de başladı. İstanbul Barosu\'na kayıtlıdır.'}]
+ {id:'alagoz',h:'A',ad:'Alpertunga Alagöz',un:'Av. Arb.',mail:'alperalagoz@akchukuk.com'},
+ {id:'kir',h:'K',ad:'Eren Kır',un:'Av.',mail:'eren@akchukuk.com'},
+ {id:'can',h:'C',ad:'M. Buğra Can',un:'Av. Arb.',mail:'mubugracan@akchukuk.com'}]
 const gruplar={
  'Kişi, aile ve miras':'aile-hukuku miras-hukuku medeni-hukuk ozel-hukuk borclar-hukuku tuketici-hukuku yabancilar-hukuku goc-ve-siginma-hukuku insan-haklari-hukuku saglik-ve-tip-hukuku egitim-hukuku',
  'Şirketler, ticaret ve çalışma hayatı':'ticaret-hukuku sirketler-hukuku is-hukuku mobbing-hukuku e-ticaret-hukuku rekabet-hukuku fikri-ve-sinai-mulkiyet-hukuku uluslararasi-ticaret-hukuku uluslararasi-yatirim-hukuku lojistik-ve-ulastirma-hukuku gida-hukuku gastronomi-ve-restoran-hukuku tarim-ve-hayvancilik-hukuku eglence-medya-ve-telif-hukuku spor-ve-eglence-hukuku',
@@ -77,10 +77,10 @@ sayfa('about.html','Hakkımızda - AKC Hukuk','AKC Hukuk hakkında: vizyon, misy
 <section class="sec wrap two"><div data-r><h2>Vizyonumuz</h2><p>Hukuki hizmeti uluslararası standartlarda sunmak ve müvekkillerimizin güvendiği bir hukuk bürosu olmayı sürdürmek.</p></div><div data-r style="--n:1"><h2>Misyonumuz</h2><p>Müvekkillerimizin hukuki ihtiyaçlarını pratik çözümlerle karşılamak, haklarını etik kurallara bağlı kalarak korumak ve temsil etmek.</p></div></section>
 <section class="wrap" style="padding-bottom:clamp(80px,11vw,170px)"><h2 data-r>Değerlerimiz</h2><ul class="vals">${[['Adalet','Her müvekkilimizin hakkını adil bir yaklaşımla koruruz.'],['Güven','Şeffaf ve uzun vadeli ilişkiler kurarız.'],['Yenilikçilik','Hukuk alanındaki gelişmeleri takip ederiz.'],['İş birliği','Dosyaları ekip olarak ele alırız.']].map(([h,p],i)=>`<li data-r style="--n:${i}"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul></section>`)
 
-sayfa('team.html','Ekibimiz - AKC Hukuk','AKC Hukuk avukatları: Alpertunga Alagöz, Eren Kır ve Buğra Can.',`
+sayfa('team.html','Ekibimiz - AKC Hukuk','AKC Hukuk avukatları: Alpertunga Alagöz, Eren Kır ve M. Buğra Can.',`
 <section class="ph wrap field dark"><h1>${mask('Üç kurucu ortak')}</h1></section>
 <div class="wrap ekip">${ekip.map(e=>`<section class="who" id="${e.id}"><figure><b aria-hidden="true">${e.h}</b><img src="img/${e.id}-${foto}.webp" alt="${e.un} ${e.ad}" style="view-transition-name:p-${e.id}"></figure>
-<h2>${e.ad}</h2><p class="rol">Kurucu ortak, ${e.un==='Av.'?'avukat':'avukat ve arabulucu'}</p><p class="bio">${e.b}</p><a class="posta" href="mailto:${e.mail}"><span>${e.mail}</span>${ok}</a></section>`).join('')}</div>`)
+<h2>${e.ad}</h2><p class="rol">Kurucu ortak, ${e.un==='Av.'?'avukat':'avukat ve arabulucu'}</p><a class="posta" href="mailto:${e.mail}"><span>${e.mail}</span>${ok}</a></section>`).join('')}</div>`)
 
 sayfa('practice-areas.html','Faaliyet alanları - AKC Hukuk','AKC Hukuk bürosunun faaliyet gösterdiği alanlar.',`
 <section class="ph wrap field dark"><h1>${mask('Faaliyet alanlarımız')}</h1></section>
