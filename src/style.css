@@ -187,6 +187,10 @@ input,select,textarea{display:block;width:100%;min-height:52px;margin-top:6px;pa
 .con-f label{font-weight:600}.con-f .w{grid-column:1/-1}
 textarea{min-height:170px;resize:vertical}
 .note{color:var(--soft);font-size:16px}
+/* Harita */
+.yer{padding-top:clamp(64px,8vw,120px)}
+.yer-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(24px,3vw,40px)}
+.yer iframe{display:block;width:100%;height:clamp(360px,62vh,600px);border:0;background:var(--mist)}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;letter-spacing:-.03em;font:600 clamp(20px,2vw,28px)/1.25 var(--sans)}
 summary::-webkit-details-marker{display:none}

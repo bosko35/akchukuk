@@ -5,6 +5,8 @@ const alanlar=JSON.parse(readFileSync(D('src/alanlar.json'),'utf8'))
 const B={tel:['+90 543 660 99 91','+90 536 363 05 99'],mail:'info@akchukuk.com',adres:['Atatürk Mah. Ataşehir Bulvarı','42 Ada Gardenya 7/1 Blok, Kat 18, Daire 108','34758 Ataşehir, İstanbul'],saat:'Pazartesi - Cuma, 09.00 - 18.00'}
 // Portre seti: 'takim' (üçü aynı takım elbise) ya da 'gemini' (kendi kıyafetleri)
 const foto='takim'
+// Harita: büronun Google Haritalar'daki kendi kaydı (AKC Hukuk Bürosu)
+const harita='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010!2d29.1282918!3d40.9932561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac98ae1e4f85f%3A0x2782fde50054100a!2sAKC%20Hukuk%20B%C3%BCrosu!5e0!3m2!1str!2str'
 const telh=t=>'tel:'+t.replace(/ /g,'')
 const ekip=[
  {id:'alagoz',h:'A',ad:'Alpertunga Alagöz',un:'Av. Arb.',mail:'alperalagoz@akchukuk.com',b:'Mesleğe 2019\'da başladı. Avukat olarak ceza, icra, yabancılar, aile ve gayrimenkul hukuku; arabulucu olarak ticaret, iş, tüketici, sağlık ve sigorta hukuku alanlarında çalışır.'},
@@ -102,6 +104,7 @@ sayfa('contact.html','İletişim - AKC Hukuk','AKC Hukuk iletişim bilgileri: ad
 <label for="f-alan">Hukuk alanı (isteğe bağlı)<select id="f-alan" name="alan"><option value="">Seçiniz</option>${G.map(g=>`<optgroup label="${g.ad}">${g.l.map(a=>`<option>${a.ad}</option>`).join('')}</optgroup>`).join('')}</select></label>
 <label class="w" for="f-mesaj">Mesajınız<textarea id="f-mesaj" name="mesaj" required></textarea></label>
 <p class="note w">Bu form e-posta programınızda bir taslak hazırlar. Bilgileriniz bu sitede saklanmaz.</p><div class="w"><button class="btn" type="submit">E-posta taslağını aç</button></div><p class="w" id="durum" role="status"></p></form></div></section>
+<section class="yer wrap"><div class="yer-h"><h2 data-r>Ofisimizin yeri</h2><p>Gardenya 7/1 Blok, Kat 18, Daire 108<br>Ataşehir, İstanbul</p></div><iframe src="${harita}" title="Google Haritalar: AKC Hukuk Bürosu, Ataşehir" loading="lazy" allowfullscreen></iframe></section>
 <section class="sec wrap split"><h2 data-r>Sık sorulanlar</h2><div>${[['Uzaktan görüşme yapabilir miyiz?','Evet. Telefon veya video konferans yoluyla uzaktan danışmanlık veriyoruz.'],['Hangi dillerde görüşebilirim?','Türkçenin yanında İngilizce, Almanca ve Fransızca görüşebilirsiniz.']].map(([s,c])=>`<details><summary>${s}</summary><p>${c}</p></details>`).join('')}</div></section>`,{cagri:false})
 
 sayfa('404.html','Sayfa bulunamadı - AKC Hukuk','Aradığınız sayfa bulunamadı.',`<section class="ph wrap field dark"><h1>${mask('Sayfa bulunamadı')}</h1><p class="lead">Bağlantı değişmiş olabilir.</p><p class="after"><a class="btn" href="/index.html">Ana sayfaya dönün</a></p></section>`)
