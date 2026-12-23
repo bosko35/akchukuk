@@ -63,25 +63,25 @@ const one=[['ticaret-hukuku','Ticari sözleşmeler, şirket birleşme ve devralm
 sayfa('index.html','AKC Hukuk','AKC Hukuk, İstanbul Ataşehir. Avukatlık ve hukuki danışmanlık.',`
 <section class="hero"><div class="hero-t"><h1><span><em style="font-style:normal">A</em>lagöz,</span><span><em style="font-style:normal">K</em>ır,</span><span><em style="font-style:normal">C</em>an.</span></h1>
 <div><p class="lead">AKC Hukuk, 2019'da İstanbul'da kurulan, avukatlık ve hukuki danışmanlık hizmeti veren bağımsız bir hukuk bürosudur.</p><div class="btns"><a class="btn" href="contact.html">İletişime geçin</a><a class="btn line" href="practice-areas.html">Faaliyet alanları</a></div></div></div>
-<div class="trio">${ekip.map(e=>`<a class="pan" href="team.html#${e.id}"><i>${e.un} ${e.ad}</i><b aria-hidden="true">${e.h}</b><img src="img/${e.id}-${foto}.webp" alt="" style="view-transition-name:p-${e.id}"></a>`).join('')}</div></section>
+<div class="trio">${ekip.map(e=>`<a class="pan" href="team.html#${e.id}"><span class="sah"><b aria-hidden="true">${e.h}</b><img src="img/${e.id}-${foto}.webp" alt="" style="view-transition-name:p-${e.id}"></span><i>${e.un} ${e.ad}</i></a>`).join('')}</div></section>
 <section class="ink sec wrap"><p>Müvekkillerimizle güvene dayalı, şeffaf ve uzun vadeli ilişkiler kurarız. Ülkemizdeki ve dünyadaki hukuki ve ekonomik gelişmeleri yakından izler, her dosyaya çözüm odaklı yaklaşırız.</p></section>
 <section class="wrap" style="padding-bottom:clamp(80px,11vw,170px)"><h2 data-r>Faaliyet alanlarımız</h2><div class="rows">${one.map(([s,t])=>`<a class="row" href="areas/${s}.html"><strong>${bul(s).ad}</strong><span>${t}</span>${ok}</a>`).join('')}</div>
 <p class="after"><a class="btn line" href="practice-areas.html">${alanlar.length} alanın tümünü görün</a></p></section>
 ${dosyalar()}`)
 
 sayfa('about.html','Hakkımızda - AKC Hukuk','AKC Hukuk hakkında: vizyon, misyon, değerler ve büronun kısa tarihi.',`
-<section class="ph wrap"><h1>${mask('Bağımsız bir hukuk bürosu')}</h1><p class="lead" data-r>2019'da İstanbul'da kurulduk. 2024'ten bu yana Ataşehir'deki ofisimizde çalışıyoruz.</p></section>
+<section class="ph wrap field dark"><h1>${mask('Bağımsız bir hukuk bürosu')}</h1><p class="lead" data-r>2019'da İstanbul'da kurulduk. 2024'ten bu yana Ataşehir'deki ofisimizde çalışıyoruz.</p></section>
 <section class="time dark"><div class="time-s"><h2>Kısa tarihimiz</h2><ol class="track">${[['2019','Kuruluş','Büromuz İstanbul\'da hizmet vermeye başladı.'],['2024','Ataşehir ofisi','Ataşehir\'deki yeni ofisimize taşındık.'],['2025','Çevrim içi görüşme','Telefon ve video konferansla uzaktan danışmanlık vermeye başladık.']].map(([y,h,p])=>`<li><b>${y}</b><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol><div class="rail" aria-hidden="true"><i></i></div></div></section>
 <section class="sec wrap two"><div data-r><h2>Vizyonumuz</h2><p>Hukuki hizmeti uluslararası standartlarda sunmak ve müvekkillerimizin güvendiği bir hukuk bürosu olmayı sürdürmek.</p></div><div data-r style="--n:1"><h2>Misyonumuz</h2><p>Müvekkillerimizin hukuki ihtiyaçlarını pratik çözümlerle karşılamak, haklarını etik kurallara bağlı kalarak korumak ve temsil etmek.</p></div></section>
 <section class="wrap" style="padding-bottom:clamp(80px,11vw,170px)"><h2 data-r>Değerlerimiz</h2><ul class="vals">${[['Adalet','Her müvekkilimizin hakkını adil bir yaklaşımla koruruz.'],['Güven','Şeffaf ve uzun vadeli ilişkiler kurarız.'],['Yenilikçilik','Hukuk alanındaki gelişmeleri takip ederiz.'],['İş birliği','Dosyaları ekip olarak ele alırız.']].map(([h,p],i)=>`<li data-r style="--n:${i}"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul></section>`)
 
 sayfa('team.html','Ekibimiz - AKC Hukuk','AKC Hukuk avukatları: Alpertunga Alagöz, Eren Kır ve Buğra Can.',`
-<section class="ph wrap"><h1>${mask('Üç kurucu ortak')}</h1></section>
+<section class="ph wrap field dark"><h1>${mask('Üç kurucu ortak')}</h1></section>
 <div class="wrap ekip">${ekip.map(e=>`<section class="who" id="${e.id}"><figure><b aria-hidden="true">${e.h}</b><img src="img/${e.id}-${foto}.webp" alt="${e.un} ${e.ad}" style="view-transition-name:p-${e.id}"></figure>
 <h2>${e.ad}</h2><p class="rol">Kurucu ortak, ${e.un==='Av.'?'avukat':'avukat ve arabulucu'}</p><p class="bio">${e.b}</p><a class="posta" href="mailto:${e.mail}"><span>${e.mail}</span>${ok}</a></section>`).join('')}</div>`)
 
 sayfa('practice-areas.html','Faaliyet alanları - AKC Hukuk','AKC Hukuk bürosunun faaliyet gösterdiği alanlar.',`
-<section class="ph wrap"><h1>${mask('Faaliyet alanlarımız')}</h1></section>
+<section class="ph wrap field dark"><h1>${mask('Faaliyet alanlarımız')}</h1></section>
 <div class="wrap" style="padding-bottom:100px"><div class="find"><label for="ara">Alan arayın<input id="ara" type="search" placeholder="Örneğin kira, miras, iş" autocomplete="off"></label><output id="sonuc" for="ara">${alanlar.length} alan</output></div>
 ${G.map(g=>`<section class="grp"><h2>${g.ad}</h2><ul>${g.l.map(a=>`<li data-o="${esc(a.ozet)}"><a class="chip" href="areas/${a.slug}.html">${a.ad}</a></li>`).join('')}</ul></section>`).join('')}
 <p class="none" hidden>Bu adla bir alan bulunamadı. Konunuzu <a href="contact.html">bize yazabilirsiniz</a>.</p></div>`.replace('Örneğin kira, miras, iş','Örneğin miras, iş, vergi'))
@@ -104,5 +104,5 @@ sayfa('contact.html','İletişim - AKC Hukuk','AKC Hukuk iletişim bilgileri: ad
 <p class="note w">Bu form e-posta programınızda bir taslak hazırlar. Bilgileriniz bu sitede saklanmaz.</p><div class="w"><button class="btn" type="submit">E-posta taslağını aç</button></div><p class="w" id="durum" role="status"></p></form></div></section>
 <section class="sec wrap split"><h2 data-r>Sık sorulanlar</h2><div>${[['Uzaktan görüşme yapabilir miyiz?','Evet. Telefon veya video konferans yoluyla uzaktan danışmanlık veriyoruz.'],['Hangi dillerde görüşebilirim?','Türkçenin yanında İngilizce, Almanca ve Fransızca görüşebilirsiniz.']].map(([s,c])=>`<details><summary>${s}</summary><p>${c}</p></details>`).join('')}</div></section>`,{cagri:false})
 
-sayfa('404.html','Sayfa bulunamadı - AKC Hukuk','Aradığınız sayfa bulunamadı.',`<section class="ph wrap"><h1>${mask('Sayfa bulunamadı')}</h1><p class="lead">Bağlantı değişmiş olabilir.</p><p class="after"><a class="btn" href="/index.html">Ana sayfaya dönün</a></p></section>`)
+sayfa('404.html','Sayfa bulunamadı - AKC Hukuk','Aradığınız sayfa bulunamadı.',`<section class="ph wrap field dark"><h1>${mask('Sayfa bulunamadı')}</h1><p class="lead">Bağlantı değişmiş olabilir.</p><p class="after"><a class="btn" href="/index.html">Ana sayfaya dönün</a></p></section>`)
 console.log('tamam:',alanlar.length+6,'sayfa')
