@@ -18,7 +18,7 @@ const kim=e=>`<dl class="kim" tabindex="0"><div><dt>Bağlı Bulunduğu Baro</dt>
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 const ok='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 16h25M18 6l10 10-10 10"/></svg>'
 const mask=t=>t.split(' ').map((w,i)=>`<span class="mask" style="--n:${i}"><span>${esc(w)}</span></span>`).join(' ')
-const sayfalar=[['about.html','Hakkımızda'],['team.html','Ekibimiz'],['practice-areas.html','Faaliyet alanları'],['career.html','Kariyer'],['contact.html','İletişim']]
+const sayfalar=[['about.html','Hakkımızda'],['team.html','Ekibimiz'],['practice-areas.html','Faaliyet Alanları'],['career.html','Kariyer'],['contact.html','İletişim']]
 const adimlar=[
  ['Analiz','Hukuki analiz ve risk değerlendirmesi','Dosya önce okunur. Hukuki durum ve olası riskler birlikte ele alınır.','#2b5288'],
  ['Uyum','Güncel mevzuat takibi ve uyum süreçleri','Konuyu ilgilendiren güncel mevzuat izlenir, gereken uyum adımları belirlenir.','#21426f'],
@@ -55,10 +55,10 @@ writeFileSync(D('site/img/ikon.svg'),'<svg xmlns="http://www.w3.org/2000/svg" vi
 
 sayfa('index.html','AKC Hukuk','AKC Hukuk, İstanbul Ataşehir. Avukatlık ve hukuki danışmanlık.',`
 <section class="hero"><div class="hero-t"><h1><span><em style="font-style:normal">A</em>lagöz,</span><span><em style="font-style:normal">K</em>ır,</span><span><em style="font-style:normal">C</em>an.</span></h1>
-<div><p class="lead">AKC Hukuk, 2019'da İstanbul'da kurulan, avukatlık ve hukuki danışmanlık hizmeti veren bağımsız bir hukuk bürosudur.</p><div class="btns"><a class="btn" href="contact.html">İletişime geçin</a><a class="btn line" href="practice-areas.html">Faaliyet alanları</a></div></div></div>
+<div><p class="lead">AKC Hukuk, 2019'da İstanbul'da kurulan, avukatlık ve hukuki danışmanlık hizmeti veren bağımsız bir hukuk bürosudur.</p><div class="btns"><a class="btn" href="contact.html">İletişime geçin</a><a class="btn line" href="practice-areas.html">Faaliyet Alanları</a></div></div></div>
 <div class="trio">${ekip.map(e=>`<a class="pan" href="team.html#${e.id}"><span class="sah"><b aria-hidden="true">${e.h}</b><img src="img/${e.id}-${foto}.webp" alt="" style="view-transition-name:p-${e.id}"></span><i>${e.un} ${e.ad}</i></a>`).join('')}</div></section>
 <section class="ink sec wrap"><p>Müvekkillerimizle güvene dayalı, şeffaf ve uzun vadeli ilişkiler kurarız. Ülkemizdeki ve dünyadaki hukuki ve ekonomik gelişmeleri yakından izler, her dosyaya çözüm odaklı yaklaşırız.</p></section>
-<section class="wrap" style="padding-bottom:clamp(80px,11vw,170px)"><h2 data-r>Faaliyet alanlarımız</h2><div class="rows">${alanlar.slice(0,6).map(a=>`<a class="row" href="areas/${a.slug}.html"><strong>${a.ad}</strong><span>${a.ozet}</span>${ok}</a>`).join('')}</div>
+<section class="wrap" style="padding-bottom:clamp(80px,11vw,170px)"><h2 data-r>Faaliyet Alanlarımız</h2><div class="rows">${alanlar.slice(0,6).map(a=>`<a class="row" href="areas/${a.slug}.html"><strong>${a.ad}</strong><span>${a.ozet}</span>${ok}</a>`).join('')}</div>
 <p class="after"><a class="btn line" href="practice-areas.html">${alanlar.length} alanın tümünü görün</a></p></section>
 ${dosyalar()}`)
 
@@ -74,14 +74,14 @@ sayfa('team.html','Ekibimiz - AKC Hukuk','AKC Hukuk avukatları: Alpertunga ALAG
 <h2>${e.ad}</h2><p class="rol">${e.un==='Av.'?'Avukat':'Avukat ve Arabulucu'}</p>${kim(e)}<a class="posta" href="mailto:${e.mail}"><span>${e.mail}</span>${ok}</a></section>`).join('')}</div>
 <section class="wrap staj"><h2 data-r>Stajyer Avukatlar</h2><div>${stajyer.map((e,i)=>`<article id="${e.id}" data-r style="--n:${i}"><figure><img src="img/${e.id}.webp" width="900" height="900" loading="lazy" alt="${e.ad}"></figure><h3>${e.ad}</h3><p>Stajyer Avukat</p>${kim(e)}</article>`).join('')}</div></section>`)
 
-sayfa('practice-areas.html','Faaliyet alanları - AKC Hukuk','AKC Hukuk bürosunun faaliyet gösterdiği alanlar.',`
-<section class="ph wrap field dark"><h1>${mask('Faaliyet alanlarımız')}</h1></section>
+sayfa('practice-areas.html','Faaliyet Alanları - AKC Hukuk','AKC Hukuk bürosunun faaliyet gösterdiği alanlar.',`
+<section class="ph wrap field dark"><h1>${mask('Faaliyet Alanlarımız')}</h1></section>
 <ul class="wrap alan">${alanlar.map((a,i)=>`<li data-r style="--n:${i%3}"><a href="areas/${a.slug}.html"><h2>${a.ad}</h2><p>${a.ozet}</p>${ok}</a></li>`).join('')}</ul>`)
 
 const isler=[['Hukuki danışmanlık ve mütalaa','Sorunuza sözlü ya da yazılı hukuki görüş.'],['Sözleşme ve belge hazırlama','Metinlerin yazılması, incelenmesi ve düzeltilmesi.'],['Yasal uyum süreçleri','İşleyişin yürürlükteki mevzuata uygun hale getirilmesi.'],['Uyuşmazlık çözümü ve dava takibi','Müzakere, arabuluculuk ve yargı aşamaları.'],['Risk analizi ve önleyici hukuki destek','Uyuşmazlık doğmadan önce olası risklerin belirlenmesi.']]
 alanlar.forEach((a,i)=>{const oz=a.ozet,rel=[1,2,3,4,5].map(k=>alanlar[(i+k)%alanlar.length])
  sayfa(`areas/${a.slug}.html`,`${a.ad} - AKC Hukuk`,oz,`
-<section class="ph wrap field dark"><a class="back" href="../practice-areas.html">Tüm faaliyet alanları</a><h1 class="long">${a.ad}</h1><p class="lead">${esc(oz)}</p></section>
+<section class="ph wrap field dark"><a class="back" href="../practice-areas.html">Tüm Faaliyet Alanları</a><h1 class="long">${a.ad}</h1><p class="lead">${esc(oz)}</p></section>
 <section class="sec wrap split"><h2 data-r>Bu alanda neler yapıyoruz?</h2><ul class="svc">${isler.map(([t,d],n)=>`<li data-r style="--n:${n}"><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></section>
 ${dosyalar()}
 <section class="sec wrap split"><h2 data-r>Diğer alanlar</h2><div class="rel">${rel.map(x=>`<a class="chip" href="${x.slug}.html">${x.ad}</a>`).join('')}</div></section>`)})
