@@ -9,25 +9,16 @@ const foto='takim'
 const harita='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010!2d29.1282918!3d40.9932561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac98ae1e4f85f%3A0x2782fde50054100a!2sAKC%20Hukuk%20B%C3%BCrosu!5e0!3m2!1str!2str'
 const telh=t=>'tel:'+t.replace(/ /g,'')
 const ekip=[
- {id:'alagoz',h:'A',ad:'Alpertunga ALAGÖZ',un:'Av. Arb.',mail:'alperalagoz@akchukuk.com'},
- {id:'kir',h:'K',ad:'Eren KIR',un:'Av.',mail:'eren@akchukuk.com'},
- {id:'can',h:'C',ad:'M. Buğra CAN',un:'Av. Arb.',mail:'mubugracan@akchukuk.com'}]
-const stajyer=[{id:'aydin',ad:'M. Suat AYDIN'},{id:'kaya',ad:'Özge KAYA'}]
-const gruplar={
- 'Kişi, aile ve miras':'aile-hukuku miras-hukuku medeni-hukuk ozel-hukuk borclar-hukuku tuketici-hukuku yabancilar-hukuku goc-ve-siginma-hukuku insan-haklari-hukuku saglik-ve-tip-hukuku egitim-hukuku',
- 'Şirketler, ticaret ve çalışma hayatı':'ticaret-hukuku sirketler-hukuku is-hukuku mobbing-hukuku e-ticaret-hukuku rekabet-hukuku fikri-ve-sinai-mulkiyet-hukuku uluslararasi-ticaret-hukuku uluslararasi-yatirim-hukuku lojistik-ve-ulastirma-hukuku gida-hukuku gastronomi-ve-restoran-hukuku tarim-ve-hayvancilik-hukuku eglence-medya-ve-telif-hukuku spor-ve-eglence-hukuku',
- 'Finans, sigorta ve vergi':'bankacilik-ve-finans-hukuku alternatif-finansman-hukuku fintech-hukuku sigorta-hukuku vergi-hukuku tuketici-finansmani-hukuku icra-ve-iflas-hukuku',
- 'Taşınmaz, çevre ve enerji':'gayrimenkul-ve-emlak-hukuku imar-hukuku kentsel-donusum-hukuku cevre-ve-iklim-hukuku ekosistem-ve-hayvan-haklari-hukuku enerji-hukuku yenilenebilir-enerji-hukuku nukleer-enerji-hukuku maden-ve-dogal-kaynaklar-hukuku',
- 'Bilişim ve teknoloji':'bilisim-ve-internet-hukuku bilisim-ve-teknoloji-hukuku kisisel-verilerin-korunmasi-hukuku adli-bilisim-hukuku blockchain-ve-kripto-varlik-hukuku yapay-zeka-ve-robot-hukuku telekomunikasyon-hukuku dron-ve-insansiz-hava-araclari-hukuku genetik-ve-biyoteknoloji-hukuku',
- 'Kamu, ceza ve uyuşmazlık çözümü':'ceza-hukuku idare-hukuku arabuluculuk-ve-alternatif-uyusmazlik-cozumu tahkim-hukuku kamu-ihale-hukuku askeri-hukuk savunma-sanayi-hukuku avrupa-birligi-hukuku uluslararasi-hukuk diplomatik-ve-konsolosluk-hukuku deniz-hukuku deniz-ve-havacilik-hukuku uzay-ve-havacilik-hukuku'}
-const bul=s=>alanlar.find(a=>a.slug===s)||(()=>{throw Error('alan yok: '+s)})()
-const G=Object.entries(gruplar).map(([ad,s])=>({ad,l:s.split(' ').map(bul)}))
-const say=G.flatMap(g=>g.l);if(say.length!==alanlar.length||new Set(say).size!==alanlar.length)throw Error(`gruplanan ${new Set(say).size}, toplam ${alanlar.length}`)
-
+ {id:'alagoz',h:'A',ad:'Alpertunga ALAGÖZ',un:'Av. Arb.',mail:'alperalagoz@akchukuk.com',lis:['İstanbul Üniversitesi Hukuk Fakültesi','2013 - 2017']},
+ {id:'kir',h:'K',ad:'Eren KIR',un:'Av.',mail:'eren@akchukuk.com',lis:['İstanbul Üniversitesi Hukuk Fakültesi','2013 - 2017']},
+ {id:'can',h:'C',ad:'M. Buğra CAN',un:'Av. Arb.',mail:'mubugracan@akchukuk.com',lis:['Doğuş Üniversitesi Hukuk Fakültesi','2013 - 2017']}]
+const stajyer=[{id:'aydin',ad:'M. Suat AYDIN',lis:['MEF Üniversitesi Hukuk Fakültesi','2020 - 2026']},{id:'kaya',ad:'Özge KAYA',lis:['Anadolu Üniversitesi Hukuk Fakültesi','2020 - 2026']}]
+// Fotoğrafın üzerinde (dokunmatik ekranda adın altında) görünen bilgiler
+const kim=e=>`<dl class="kim" tabindex="0"><div><dt>Bağlı Bulunduğu Baro</dt><dd>İstanbul Barosu</dd></div><div><dt>Lisans</dt><dd>${e.lis.join('<br>')}</dd></div></dl>`
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 const ok='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 16h25M18 6l10 10-10 10"/></svg>'
 const mask=t=>t.split(' ').map((w,i)=>`<span class="mask" style="--n:${i}"><span>${esc(w)}</span></span>`).join(' ')
-const sayfalar=[['about.html','Hakkımızda'],['team.html','Ekibimiz'],['practice-areas.html','Faaliyet alanları'],['contact.html','İletişim']]
+const sayfalar=[['about.html','Hakkımızda'],['team.html','Ekibimiz'],['practice-areas.html','Faaliyet alanları'],['career.html','Kariyer'],['contact.html','İletişim']]
 const adimlar=[
  ['Analiz','Hukuki analiz ve risk değerlendirmesi','Dosya önce okunur. Hukuki durum ve olası riskler birlikte ele alınır.','#2b5288'],
  ['Uyum','Güncel mevzuat takibi ve uyum süreçleri','Konuyu ilgilendiren güncel mevzuat izlenir, gereken uyum adımları belirlenir.','#21426f'],
@@ -62,13 +53,12 @@ rmSync(D('site/'),{recursive:true,force:true});mkdirSync(D('site/areas/'),{recur
 for(const f of ['fonts/archivo-latin-wght-normal.woff2','fonts/archivo-latin-ext-wght-normal.woff2',...ekip.map(e=>`img/${e.id}-${foto}.webp`),...stajyer.map(e=>`img/${e.id}.webp`),'style.css','site.js'])cpSync(D('src/'+f),D('site/'+f),{recursive:true})
 writeFileSync(D('site/img/ikon.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#10213c" d="M0 0h48v48H0z"/><path fill="#fff" d="M9 10h6v28H9zM21 10h6v28h-6zM33 10h6v28h-6z"/></svg>')
 
-const one=[['ticaret-hukuku','Ticari sözleşmeler, şirket birleşme ve devralmaları ile ticari işlemlerde danışmanlık.'],['is-hukuku','İşçi ve işveren ilişkisinden doğan uyuşmazlıklar, iş sözleşmeleri ve toplu iş hukuku.'],['idare-hukuku','İdari davaların yürütülmesi, idari eylem ve işlemlere karşı hukuki koruma.'],['gayrimenkul-ve-emlak-hukuku','Taşınmaz alım satımı, finansman, inşaat, irtifak ve ipotekle ilgili işlemler ve davalar.'],['miras-hukuku','Mirasçıların hakları ve terekeye ilişkin işlemlerde danışmanlık.'],['aile-hukuku','Boşanma, velayet, nafaka ve mal rejimi konularında hukuki destek.']]
 sayfa('index.html','AKC Hukuk','AKC Hukuk, İstanbul Ataşehir. Avukatlık ve hukuki danışmanlık.',`
 <section class="hero"><div class="hero-t"><h1><span><em style="font-style:normal">A</em>lagöz,</span><span><em style="font-style:normal">K</em>ır,</span><span><em style="font-style:normal">C</em>an.</span></h1>
 <div><p class="lead">AKC Hukuk, 2019'da İstanbul'da kurulan, avukatlık ve hukuki danışmanlık hizmeti veren bağımsız bir hukuk bürosudur.</p><div class="btns"><a class="btn" href="contact.html">İletişime geçin</a><a class="btn line" href="practice-areas.html">Faaliyet alanları</a></div></div></div>
 <div class="trio">${ekip.map(e=>`<a class="pan" href="team.html#${e.id}"><span class="sah"><b aria-hidden="true">${e.h}</b><img src="img/${e.id}-${foto}.webp" alt="" style="view-transition-name:p-${e.id}"></span><i>${e.un} ${e.ad}</i></a>`).join('')}</div></section>
 <section class="ink sec wrap"><p>Müvekkillerimizle güvene dayalı, şeffaf ve uzun vadeli ilişkiler kurarız. Ülkemizdeki ve dünyadaki hukuki ve ekonomik gelişmeleri yakından izler, her dosyaya çözüm odaklı yaklaşırız.</p></section>
-<section class="wrap" style="padding-bottom:clamp(80px,11vw,170px)"><h2 data-r>Faaliyet alanlarımız</h2><div class="rows">${one.map(([s,t])=>`<a class="row" href="areas/${s}.html"><strong>${bul(s).ad}</strong><span>${t}</span>${ok}</a>`).join('')}</div>
+<section class="wrap" style="padding-bottom:clamp(80px,11vw,170px)"><h2 data-r>Faaliyet alanlarımız</h2><div class="rows">${alanlar.slice(0,6).map(a=>`<a class="row" href="areas/${a.slug}.html"><strong>${a.ad}</strong><span>${a.ozet}</span>${ok}</a>`).join('')}</div>
 <p class="after"><a class="btn line" href="practice-areas.html">${alanlar.length} alanın tümünü görün</a></p></section>
 ${dosyalar()}`)
 
@@ -81,33 +71,40 @@ sayfa('about.html','Hakkımızda - AKC Hukuk','AKC Hukuk hakkında: vizyon, misy
 sayfa('team.html','Ekibimiz - AKC Hukuk','AKC Hukuk avukatları: Alpertunga ALAGÖZ, Eren KIR ve M. Buğra CAN; stajyer avukatlar M. Suat AYDIN ve Özge KAYA.',`
 <section class="ph wrap field dark"><h1>${mask('Ekibimiz')}</h1></section>
 <div class="wrap ekip">${ekip.map(e=>`<section class="who" id="${e.id}"><figure><b aria-hidden="true">${e.h}</b><img src="img/${e.id}-${foto}.webp" alt="${e.un} ${e.ad}" style="view-transition-name:p-${e.id}"></figure>
-<h2>${e.ad}</h2><p class="rol">${e.un==='Av.'?'Avukat':'Avukat ve Arabulucu'}</p><a class="posta" href="mailto:${e.mail}"><span>${e.mail}</span>${ok}</a></section>`).join('')}</div>
-<section class="wrap staj"><h2 data-r>Stajyer Avukatlar</h2><div>${stajyer.map((e,i)=>`<article id="${e.id}" data-r style="--n:${i}"><figure><img src="img/${e.id}.webp" width="900" height="900" loading="lazy" alt="${e.ad}"></figure><h3>${e.ad}</h3><p>Stajyer Avukat</p></article>`).join('')}</div></section>`)
+<h2>${e.ad}</h2><p class="rol">${e.un==='Av.'?'Avukat':'Avukat ve Arabulucu'}</p>${kim(e)}<a class="posta" href="mailto:${e.mail}"><span>${e.mail}</span>${ok}</a></section>`).join('')}</div>
+<section class="wrap staj"><h2 data-r>Stajyer Avukatlar</h2><div>${stajyer.map((e,i)=>`<article id="${e.id}" data-r style="--n:${i}"><figure><img src="img/${e.id}.webp" width="900" height="900" loading="lazy" alt="${e.ad}"></figure><h3>${e.ad}</h3><p>Stajyer Avukat</p>${kim(e)}</article>`).join('')}</div></section>`)
 
 sayfa('practice-areas.html','Faaliyet alanları - AKC Hukuk','AKC Hukuk bürosunun faaliyet gösterdiği alanlar.',`
 <section class="ph wrap field dark"><h1>${mask('Faaliyet alanlarımız')}</h1></section>
-<div class="wrap" style="padding-bottom:100px"><div class="find"><label for="ara">Alan arayın<input id="ara" type="search" placeholder="Örneğin kira, miras, iş" autocomplete="off"></label><output id="sonuc" for="ara">${alanlar.length} alan</output></div>
-${G.map(g=>`<section class="grp"><h2>${g.ad}</h2><ul>${g.l.map(a=>`<li data-o="${esc(a.ozet)}"><a class="chip" href="areas/${a.slug}.html">${a.ad}</a></li>`).join('')}</ul></section>`).join('')}
-<p class="none" hidden>Bu adla bir alan bulunamadı. Konunuzu <a href="contact.html">bize yazabilirsiniz</a>.</p></div>`.replace('Örneğin kira, miras, iş','Örneğin miras, iş, vergi'))
+<ul class="wrap alan">${alanlar.map((a,i)=>`<li data-r style="--n:${i%3}"><a href="areas/${a.slug}.html"><h2>${a.ad}</h2><p>${a.ozet}</p>${ok}</a></li>`).join('')}</ul>`)
 
 const isler=[['Hukuki danışmanlık ve mütalaa','Sorunuza sözlü ya da yazılı hukuki görüş.'],['Sözleşme ve belge hazırlama','Metinlerin yazılması, incelenmesi ve düzeltilmesi.'],['Yasal uyum süreçleri','İşleyişin yürürlükteki mevzuata uygun hale getirilmesi.'],['Uyuşmazlık çözümü ve dava takibi','Müzakere, arabuluculuk ve yargı aşamaları.'],['Risk analizi ve önleyici hukuki destek','Uyuşmazlık doğmadan önce olası risklerin belirlenmesi.']]
-G.forEach((g,gi)=>g.l.forEach(a=>{const oz=a.ozet||'Bu alanda avukatlık ve hukuki danışmanlık hizmeti veriyoruz.',i=g.l.indexOf(a),rel=[1,2,3,4,5].map(k=>g.l[(i+k)%g.l.length])
+alanlar.forEach((a,i)=>{const oz=a.ozet,rel=[1,2,3,4,5].map(k=>alanlar[(i+k)%alanlar.length])
  sayfa(`areas/${a.slug}.html`,`${a.ad} - AKC Hukuk`,oz,`
 <section class="ph wrap field dark"><a class="back" href="../practice-areas.html">Tüm faaliyet alanları</a><h1 class="long">${a.ad}</h1><p class="lead">${esc(oz)}</p></section>
 <section class="sec wrap split"><h2 data-r>Bu alanda neler yapıyoruz?</h2><ul class="svc">${isler.map(([t,d],n)=>`<li data-r style="--n:${n}"><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></section>
 ${dosyalar()}
-<section class="sec wrap split"><h2 data-r>İlgili alanlar</h2><div class="rel">${rel.map(x=>`<a class="chip" href="${x.slug}.html">${x.ad}</a>`).join('')}</div></section>`)}))
+<section class="sec wrap split"><h2 data-r>Diğer alanlar</h2><div class="rel">${rel.map(x=>`<a class="chip" href="${x.slug}.html">${x.ad}</a>`).join('')}</div></section>`)})
 
 sayfa('contact.html','İletişim - AKC Hukuk','AKC Hukuk iletişim bilgileri: adres, telefon, e-posta ve çalışma saatleri.',`
 <section class="con"><div class="con-a dark"><h1>${mask('İletişim')}</h1><dl><div><dt>Telefon</dt>${B.tel.map(t=>`<dd><a href="${telh(t)}">${t}</a></dd>`).join('')}</div><div><dt>E-posta</dt><dd><a href="mailto:${B.mail}">${B.mail}</a></dd></div><div><dt>Adres</dt><dd>${B.adres.join('<br>')}</dd><dd><button class="btn line" id="kopyala" type="button" data-t="${B.adres.join(', ')}">Adresi kopyala</button></dd></div><div><dt>Çalışma saatleri</dt><dd>${B.saat}</dd></div></dl></div>
 <div class="con-f"><h2>Bize yazın</h2><form id="form" data-to="${B.mail}" action="mailto:${B.mail}" method="post" enctype="text/plain">
 <label for="f-ad">Ad soyad<input id="f-ad" name="ad" autocomplete="name" required></label><label for="f-tel">Telefon (isteğe bağlı)<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
 <label for="f-konu">Konu<select id="f-konu" name="konu"><option>Hukuki danışmanlık</option><option>Randevu talebi</option><option>Bilgi talebi</option><option>Diğer</option></select></label>
-<label for="f-alan">Hukuk alanı (isteğe bağlı)<select id="f-alan" name="alan"><option value="">Seçiniz</option>${G.map(g=>`<optgroup label="${g.ad}">${g.l.map(a=>`<option>${a.ad}</option>`).join('')}</optgroup>`).join('')}</select></label>
+<label for="f-alan">Hukuk alanı (isteğe bağlı)<select id="f-alan" name="alan"><option value="">Seçiniz</option>${alanlar.map(a=>`<option>${a.ad}</option>`).join('')}</select></label>
 <label class="w" for="f-mesaj">Mesajınız<textarea id="f-mesaj" name="mesaj" required></textarea></label>
 <p class="note w">Bu form e-posta programınızda bir taslak hazırlar. Bilgileriniz bu sitede saklanmaz.</p><div class="w"><button class="btn" type="submit">E-posta taslağını aç</button></div><p class="w" id="durum" role="status"></p></form></div></section>
 <section class="yer wrap"><div class="yer-h"><h2 data-r>Ofisimizin yeri</h2><p>Gardenya 7/1 Blok, Kat 18, Daire 108<br>Ataşehir, İstanbul</p></div><iframe src="${harita}" title="Google Haritalar: AKC Hukuk Bürosu, Ataşehir" loading="lazy" allowfullscreen></iframe></section>
 <section class="sec wrap split"><h2 data-r>Sık sorulanlar</h2><div>${[['Uzaktan görüşme yapabilir miyiz?','Evet. Telefon veya video konferans yoluyla uzaktan danışmanlık veriyoruz.'],['Hangi dillerde görüşebilirim?','Türkçenin yanında İngilizce, Almanca ve Fransızca görüşebilirsiniz.']].map(([s,c])=>`<details><summary>${s}</summary><p>${c}</p></details>`).join('')}</div></section>`,{cagri:false})
 
+sayfa('career.html','Kariyer - AKC Hukuk','AKC Hukuk ekibine katılmak isteyen avukat ve stajyer avukatlar için başvuru bilgileri.',`
+<section class="con kar"><div class="con-a dark"><h1>${mask('Kariyer')}</h1><p class="lead">Ekip çalışmasına önem veren, öğrenmeye açık ve özenli çalışan meslektaşlarımızla tanışmak isteriz.</p>
+<dl><div><dt>Özgeçmişinizi gönderin</dt><dd><a href="mailto:${B.mail}?subject=${encodeURIComponent('Kariyer başvurusu')}">${B.mail}</a></dd></div></dl></div>
+<div class="con-f"><h2>Başvuru yapın</h2><form id="form" data-to="${B.mail}" action="mailto:${B.mail}" method="post" enctype="text/plain">
+<label for="f-ad">Ad soyad<input id="f-ad" name="ad" autocomplete="name" required></label><label for="f-tel">Telefon<input id="f-tel" name="tel" type="tel" autocomplete="tel" required></label>
+<label class="w" for="f-konu">Başvuru türü<select id="f-konu" name="konu"><option>Avukat başvurusu</option><option>Stajyer avukat başvurusu</option><option>Diğer kariyer başvurusu</option></select></label>
+<label class="w" for="f-mesaj">Kendinizden kısaca söz edin<textarea id="f-mesaj" name="mesaj" required></textarea></label>
+<p class="note w">Bu form e-posta programınızda bir taslak hazırlar. Göndermeden önce özgeçmişinizi taslağa ekleyin. Bilgileriniz bu sitede saklanmaz.</p><div class="w"><button class="btn" type="submit">E-posta taslağını aç</button></div><p class="w" id="durum" role="status"></p></form></div></section>`)
+
 sayfa('404.html','Sayfa bulunamadı - AKC Hukuk','Aradığınız sayfa bulunamadı.',`<section class="ph wrap field dark"><h1>${mask('Sayfa bulunamadı')}</h1><p class="lead">Bağlantı değişmiş olabilir.</p><p class="after"><a class="btn" href="/index.html">Ana sayfaya dönün</a></p></section>`)
-console.log('tamam:',alanlar.length+6,'sayfa')
+console.log('tamam:',alanlar.length+7,'sayfa')

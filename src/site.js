@@ -60,25 +60,7 @@ if(trio&&!still){
 }
 
 // Alan adı, detay sayfasının başlığına dönüşür
-$$('.chip,.row').forEach(a=>a.addEventListener('click',()=>{const t=$('strong',a)||a;t.style.viewTransitionName='alan';setTimeout(()=>t.style.viewTransitionName='',1500)}))
-
-// Alan arama: Türkçe karakterli ya da karaktersiz yazılabilir
-const q=$('#ara')
-if(q){
-  const fold=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-  const items=$$('.grp li').map(li=>({li,w:fold(li.textContent).split(/[\s,-]+/),o:fold(li.dataset.o||'').split(/[\s,()-]+/)})),out=$('#sonuc')
-  const filter=()=>{
-    const k=fold(q.value.trim()).split(/\s+/),old=new Map(items.filter(i=>!i.li.hidden).map(i=>[i.li,i.li.getBoundingClientRect()]))
-    let n=0;items.forEach(i=>{i.li.hidden=!k.every(w=>i.w.some(x=>x.startsWith(w))||w.length>3&&i.o.some(x=>x.startsWith(w)));if(!i.li.hidden)n++})
-    $$('.grp').forEach(g=>g.hidden=!$('li:not([hidden])',g))
-    $('.none').hidden=n>0;out.textContent=n+' alan'
-    if(!still)items.forEach(({li})=>{if(li.hidden)return;const a=old.get(li),b=li.getBoundingClientRect(),e={duration:450,easing:'cubic-bezier(.16,1,.3,1)'}
-      if(!a)li.animate([{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'none'}],e)
-      else if(a.left!==b.left||a.top!==b.top)li.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],e)})
-    queue()
-  }
-  q.addEventListener('input',filter);if(q.value)filter()
-}
+$$('.chip,.row,.alan a').forEach(a=>a.addEventListener('click',()=>{const t=$('strong,h2',a)||a;t.style.viewTransitionName='alan';setTimeout(()=>t.style.viewTransitionName='',1500)}))
 
 // Adres kopyalama
 const cp=$('#kopyala')

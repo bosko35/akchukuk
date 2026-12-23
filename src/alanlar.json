@@ -1,322 +1,77 @@
 [
  {
-  "slug": "adli-bilisim-hukuku",
-  "ad": "Adli Bilişim Hukuku",
-  "ozet": ""
+  "slug": "is-hukuku",
+  "ad": "İş Hukuku",
+  "ozet": "İşçi ve işveren ilişkisinden doğan uyuşmazlıklar, iş sözleşmeleri ve toplu iş hukuku."
+ },
+ {
+  "slug": "sozlesmeler-hukuku",
+  "ad": "Sözleşmeler Hukuku",
+  "ozet": "Sözleşmelerin hazırlanması, incelenmesi, müzakeresi ve sözleşmeden doğan uyuşmazlıklar."
+ },
+ {
+  "slug": "ticaret-hukuku",
+  "ad": "Ticaret ve Şirketler Hukuku",
+  "ozet": "Şirket kuruluşu, genel kurul ve yönetim işlemleri ile ticari uyuşmazlıklar."
  },
  {
   "slug": "aile-hukuku",
-  "ad": "Aile Hukuku",
-  "ozet": "Evlilik, boşanma, velayet ve nafaka gibi aile hukukuna ilişkin konularda hukuki destek."
+  "ad": "Aile ve Miras Hukuku",
+  "ozet": "Boşanma, velayet, nafaka ve mal rejimi ile mirasın paylaşımına ilişkin işlem ve davalar."
  },
  {
-  "slug": "alternatif-finansman-hukuku",
-  "ad": "Alternatif Finansman Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "arabuluculuk-ve-alternatif-uyusmazlik-cozumu",
-  "ad": "Arabuluculuk ve Alternatif Uyuşmazlık Çözümü",
-  "ozet": "Uyuşmazlıkların mahkeme dışı çözüm yollarıyla sonuçlandırılması konusunda destek."
- },
- {
-  "slug": "askeri-hukuk",
-  "ad": "Askeri Hukuk",
-  "ozet": "Askeri personel ve kurumlarla ilgili hukuki süreçlerde danışmanlık."
- },
- {
-  "slug": "avrupa-birligi-hukuku",
-  "ad": "Avrupa Birliği Hukuku",
-  "ozet": "AB mevzuatı ve uyum süreçleri konusunda hukuki danışmanlık."
- },
- {
-  "slug": "bankacilik-ve-finans-hukuku",
-  "ad": "Bankacılık ve Finans Hukuku",
-  "ozet": "Bankacılık işlemleri ve finansal hizmetlerle ilgili hukuki danışmanlık."
- },
- {
-  "slug": "bilisim-ve-internet-hukuku",
-  "ad": "Bilişim ve İnternet Hukuku",
-  "ozet": "İnternet teknolojileri ve bilişim sistemlerine ilişkin hukuki danışmanlık."
- },
- {
-  "slug": "bilisim-ve-teknoloji-hukuku",
-  "ad": "Bilişim ve Teknoloji Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "blockchain-ve-kripto-varlik-hukuku",
-  "ad": "Blockchain ve Kripto Varlık Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "borclar-hukuku",
-  "ad": "Borçlar Hukuku",
-  "ozet": "Borç ilişkileri ve sözleşmelerle ilgili hukuki danışmanlık."
+  "slug": "dava-ve-uyusmazlik-cozumu",
+  "ad": "Dava ve Uyuşmazlık Çözümü",
+  "ozet": "Uyuşmazlıkların müzakere, tahkim ve dava yoluyla ele alınması."
  },
  {
   "slug": "ceza-hukuku",
   "ad": "Ceza Hukuku",
-  "ozet": "Suç ve ceza davalarında hukuki savunma ve danışmanlık hizmetleri."
- },
- {
-  "slug": "cevre-ve-iklim-hukuku",
-  "ad": "Çevre ve İklim Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "deniz-hukuku",
-  "ad": "Deniz Hukuku",
-  "ozet": "Deniz ticareti ve denizcilik faaliyetlerine ilişkin hukuki danışmanlık."
- },
- {
-  "slug": "deniz-ve-havacilik-hukuku",
-  "ad": "Deniz ve Havacılık Hukuku",
-  "ozet": "Denizcilik ve havacılık sektörüne özel hukuki danışmanlık."
- },
- {
-  "slug": "diplomatik-ve-konsolosluk-hukuku",
-  "ad": "Diplomatik ve Konsolosluk Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "dron-ve-insansiz-hava-araclari-hukuku",
-  "ad": "Dron ve İnsansız Hava Araçları Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "e-ticaret-hukuku",
-  "ad": "E-ticaret Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "egitim-hukuku",
-  "ad": "Eğitim Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "eglence-medya-ve-telif-hukuku",
-  "ad": "Eğlence, Medya ve Telif Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "ekosistem-ve-hayvan-haklari-hukuku",
-  "ad": "Ekosistem ve Hayvan Hakları Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "enerji-hukuku",
-  "ad": "Enerji Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "fikri-ve-sinai-mulkiyet-hukuku",
-  "ad": "Fikri ve Sınai Mülkiyet Hukuku",
-  "ozet": "Patent, marka ve telif hakları konusunda hukuki danışmanlık."
- },
- {
-  "slug": "fintech-hukuku",
-  "ad": "Fintech Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "gastronomi-ve-restoran-hukuku",
-  "ad": "Gastronomi ve Restoran Hukuku",
-  "ozet": "Gıda işletmeleri, restoranlar ve gastronomi sektöründeki diğer girişimler için yasal uyum, ruhsatlandırma, iş sözleşmeleri ve sektörel düzenlemeler konusunda hukuki danışmanlık."
- },
- {
-  "slug": "gayrimenkul-ve-emlak-hukuku",
-  "ad": "Gayrimenkul ve Emlak Hukuku",
-  "ozet": "Gayrimenkul alım-satım ve kiralama işlemlerinde hukuki danışmanlık."
- },
- {
-  "slug": "genetik-ve-biyoteknoloji-hukuku",
-  "ad": "Genetik ve Biyoteknoloji Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "gida-hukuku",
-  "ad": "Gıda Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "goc-ve-siginma-hukuku",
-  "ad": "Göç ve Sığınma Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "icra-ve-iflas-hukuku",
-  "ad": "İcra ve İflas Hukuku",
-  "ozet": "Borçların tahsili ve iflas süreçlerinde hukuki danışmanlık."
- },
- {
-  "slug": "idare-hukuku",
-  "ad": "İdare Hukuku",
-  "ozet": "Kamu kurumlarıyla ilgili hukuki işlemlerde danışmanlık."
- },
- {
-  "slug": "imar-hukuku",
-  "ad": "İmar Hukuku",
-  "ozet": "İmar planları ve yapı ruhsatları konusunda hukuki danışmanlık."
- },
- {
-  "slug": "insan-haklari-hukuku",
-  "ad": "İnsan Hakları Hukuku",
-  "ozet": "Temel hak ve özgürlükler konusunda hukuki danışmanlık."
- },
- {
-  "slug": "is-hukuku",
-  "ad": "İş Hukuku",
-  "ozet": "İşçi-işveren ilişkileri ve çalışma hayatına ilişkin hukuki danışmanlık."
- },
- {
-  "slug": "kamu-ihale-hukuku",
-  "ad": "Kamu İhale Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "kentsel-donusum-hukuku",
-  "ad": "Kentsel Dönüşüm Hukuku",
-  "ozet": "Kentsel dönüşüm projeleri ve uygulamalarında hukuki danışmanlık."
- },
- {
-  "slug": "kisisel-verilerin-korunmasi-hukuku",
-  "ad": "Kişisel Verilerin Korunması Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "lojistik-ve-ulastirma-hukuku",
-  "ad": "Lojistik ve Ulaştırma Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "maden-ve-dogal-kaynaklar-hukuku",
-  "ad": "Maden ve Doğal Kaynaklar Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "medeni-hukuk",
-  "ad": "Medeni Hukuk",
-  "ozet": ""
- },
- {
-  "slug": "miras-hukuku",
-  "ad": "Miras Hukuku",
-  "ozet": "Miras paylaşımı ve veraset işlemlerinde hukuki danışmanlık."
- },
- {
-  "slug": "mobbing-hukuku",
-  "ad": "Mobbing Hukuku",
-  "ozet": "İş yerinde psikolojik taciz (mobbing) durumlarında çalışan haklarının korunması, hukuki süreçlerin başlatılması, maddi ve manevi tazminat talepleri konularında hukuki destek."
- },
- {
-  "slug": "nukleer-enerji-hukuku",
-  "ad": "Nükleer Enerji Hukuku",
-  "ozet": "Nükleer enerji yatırımları, lisanslama süreçleri, uluslararası anlaşmalar, güvenlik standartları ve çevre mevzuatına uyum konularında hukuki danışmanlık."
- },
- {
-  "slug": "ozel-hukuk",
-  "ad": "Özel Hukuk",
-  "ozet": "Kişiler hukuku, borçlar hukuku, eşya hukuku ve aile hukuku gibi özel hukukun kapsamına giren tüm alanlarda geniş yelpazeli hukuki danışmanlık ve uyuşmazlık çözümü."
- },
- {
-  "slug": "rekabet-hukuku",
-  "ad": "Rekabet Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "saglik-ve-tip-hukuku",
-  "ad": "Sağlık ve Tıp Hukuku",
-  "ozet": "Sağlık hizmetleri ve tıbbi uygulamalar konusunda hukuki danışmanlık."
- },
- {
-  "slug": "savunma-sanayi-hukuku",
-  "ad": "Savunma Sanayi Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "sigorta-hukuku",
-  "ad": "Sigorta Hukuku",
-  "ozet": "Sigorta poliçeleri ve tazminat talepleri konusunda hukuki danışmanlık."
- },
- {
-  "slug": "spor-ve-eglence-hukuku",
-  "ad": "Spor ve Eğlence Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "sirketler-hukuku",
-  "ad": "Şirketler Hukuku",
-  "ozet": "Şirket kuruluşu ve yönetimi konusunda hukuki danışmanlık."
- },
- {
-  "slug": "tahkim-hukuku",
-  "ad": "Tahkim Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "tarim-ve-hayvancilik-hukuku",
-  "ad": "Tarım ve Hayvancılık Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "telekomunikasyon-hukuku",
-  "ad": "Telekomünikasyon Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "ticaret-hukuku",
-  "ad": "Ticaret Hukuku",
-  "ozet": "Ticari işlemler ve şirketler hukuku konusunda danışmanlık."
- },
- {
-  "slug": "tuketici-finansmani-hukuku",
-  "ad": "Tüketici Finansmanı Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "tuketici-hukuku",
-  "ad": "Tüketici Hukuku",
-  "ozet": "Tüketici hakları ve uyuşmazlıkları konusunda hukuki danışmanlık."
- },
- {
-  "slug": "uluslararasi-hukuk",
-  "ad": "Uluslararası Hukuk",
-  "ozet": ""
- },
- {
-  "slug": "uluslararasi-ticaret-hukuku",
-  "ad": "Uluslararası Ticaret Hukuku",
-  "ozet": "Uluslararası ticaret ve yatırım hukuku konusunda danışmanlık."
- },
- {
-  "slug": "uluslararasi-yatirim-hukuku",
-  "ad": "Uluslararası Yatırım Hukuku",
-  "ozet": ""
- },
- {
-  "slug": "uzay-ve-havacilik-hukuku",
-  "ad": "Uzay ve Havacılık Hukuku",
-  "ozet": ""
+  "ozet": "Soruşturma ve kovuşturma aşamalarında şüpheli, sanık ve mağdur vekilliği."
  },
  {
   "slug": "vergi-hukuku",
   "ad": "Vergi Hukuku",
-  "ozet": "Vergi uyuşmazlıkları ve vergi planlaması konusunda danışmanlık."
+  "ozet": "Vergi incelemeleri, uzlaşma süreçleri ve vergi davaları."
  },
  {
-  "slug": "yabancilar-hukuku",
-  "ad": "Yabancılar Hukuku",
-  "ozet": "Vatandaşlık ve oturma izni işlemlerinde hukuki danışmanlık."
+  "slug": "anayasa-mahkemesi-bireysel-basvuru",
+  "ad": "Anayasa Mahkemesi Bireysel Başvuru",
+  "ozet": "Temel hak ihlali iddialarında, olağan kanun yolları tüketildikten sonra yapılan başvurular."
  },
  {
-  "slug": "yapay-zeka-ve-robot-hukuku",
-  "ad": "Yapay Zeka ve Robot Hukuku",
-  "ozet": ""
+  "slug": "idare-hukuku",
+  "ad": "İdare Hukuku",
+  "ozet": "İdari işlem ve eylemlere karşı başvurular, iptal ve tam yargı davaları."
  },
  {
-  "slug": "yenilenebilir-enerji-hukuku",
-  "ad": "Yenilenebilir Enerji Hukuku",
-  "ozet": ""
+  "slug": "arabuluculuk-ve-alternatif-uyusmazlik-cozumu",
+  "ad": "Arabuluculuk",
+  "ozet": "Dava şartı olan ve ihtiyari arabuluculuk süreçleri."
+ },
+ {
+  "slug": "yatirim-surecleri-birlesme-ve-devralmalar",
+  "ad": "Yatırım Süreçleri, Birleşme ve Devralmalar",
+  "ozet": "Yatırım, birleşme ve devralma işlemlerinde hukuki inceleme ve sözleşme süreçleri."
+ },
+ {
+  "slug": "gayrimenkul-ve-emlak-hukuku",
+  "ad": "Gayrimenkul Hukuku",
+  "ozet": "Taşınmaz alım satımı, kira, tapu ve kat mülkiyetine ilişkin işlem ve davalar."
+ },
+ {
+  "slug": "icra-ve-iflas-hukuku",
+  "ad": "İcra ve İflas Hukuku",
+  "ozet": "Alacakların takibi, icra takiplerine itiraz, konkordato ve iflas süreçleri."
+ },
+ {
+  "slug": "tazminat-hukuku",
+  "ad": "Tazminat Hukuku",
+  "ozet": "Maddi ve manevi zararların giderilmesine ilişkin talepler ve davalar."
+ },
+ {
+  "slug": "tuketici-hukuku",
+  "ad": "Tüketici Hukuku",
+  "ozet": "Ayıplı mal ve hizmetler, tüketici hakem heyeti başvuruları ve tüketici davaları."
  }
 ]

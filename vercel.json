@@ -22,22 +22,22 @@
     },
     {
       "source": "/areas/adli-bilisim-ve-dijital-kriminalistik-hukuku.html",
-      "destination": "/areas/adli-bilisim-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
       "source": "/areas/cevre-hukuku.html",
-      "destination": "/areas/cevre-ve-iklim-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
       "source": "/areas/fikri-mulkiyet-hukuku.html",
-      "destination": "/areas/fikri-ve-sinai-mulkiyet-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
       "source": "/areas/goc-ve-vatandaslik-hukuku.html",
-      "destination": "/areas/goc-ve-siginma-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
@@ -62,57 +62,322 @@
     },
     {
       "source": "/areas/marka-ve-patent-hukuku.html",
-      "destination": "/areas/fikri-ve-sinai-mulkiyet-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
       "source": "/areas/medya-ve-eglence-hukuku.html",
-      "destination": "/areas/eglence-medya-ve-telif-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
       "source": "/areas/saglik-hukuku.html",
-      "destination": "/areas/saglik-ve-tip-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
       "source": "/areas/saglik-ve-ilac-hukuku.html",
-      "destination": "/areas/saglik-ve-tip-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
       "source": "/areas/sermaye-piyasalari-hukuku.html",
-      "destination": "/areas/bankacilik-ve-finans-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
       "source": "/areas/sirket-birlesme-ve-devralmalar-hukuku.html",
-      "destination": "/areas/sirketler-hukuku.html",
-      "permanent": true
-    },
-    {
-      "source": "/areas/sozlesmeler-hukuku.html",
-      "destination": "/areas/borclar-hukuku.html",
+      "destination": "/areas/ticaret-hukuku.html",
       "permanent": true
     },
     {
       "source": "/areas/spor-hukuku.html",
-      "destination": "/areas/spor-ve-eglence-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
       "source": "/areas/tahkim-ve-uluslararasi-uyusmazlik-cozumu.html",
-      "destination": "/areas/tahkim-hukuku.html",
+      "destination": "/areas/dava-ve-uyusmazlik-cozumu.html",
       "permanent": true
     },
     {
       "source": "/areas/ulastirma-ve-lojistik-hukuku.html",
-      "destination": "/areas/lojistik-ve-ulastirma-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     },
     {
       "source": "/areas/yabancilar-ve-vatandaslik-hukuku.html",
-      "destination": "/areas/yabancilar-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/adli-bilisim-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/alternatif-finansman-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/askeri-hukuk.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/avrupa-birligi-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/bankacilik-ve-finans-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/bilisim-ve-internet-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/bilisim-ve-teknoloji-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/blockchain-ve-kripto-varlik-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/borclar-hukuku.html",
+      "destination": "/areas/sozlesmeler-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/cevre-ve-iklim-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/deniz-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/deniz-ve-havacilik-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/diplomatik-ve-konsolosluk-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/dron-ve-insansiz-hava-araclari-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/e-ticaret-hukuku.html",
+      "destination": "/areas/ticaret-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/egitim-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/eglence-medya-ve-telif-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/ekosistem-ve-hayvan-haklari-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/enerji-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/fikri-ve-sinai-mulkiyet-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/fintech-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/gastronomi-ve-restoran-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/genetik-ve-biyoteknoloji-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/gida-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/goc-ve-siginma-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/imar-hukuku.html",
+      "destination": "/areas/gayrimenkul-ve-emlak-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/insan-haklari-hukuku.html",
+      "destination": "/areas/anayasa-mahkemesi-bireysel-basvuru.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/kamu-ihale-hukuku.html",
+      "destination": "/areas/idare-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/kentsel-donusum-hukuku.html",
+      "destination": "/areas/gayrimenkul-ve-emlak-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/kisisel-verilerin-korunmasi-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/lojistik-ve-ulastirma-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/maden-ve-dogal-kaynaklar-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/medeni-hukuk.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/miras-hukuku.html",
+      "destination": "/areas/aile-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/mobbing-hukuku.html",
+      "destination": "/areas/is-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/nukleer-enerji-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/ozel-hukuk.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/rekabet-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/saglik-ve-tip-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/savunma-sanayi-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/sigorta-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/spor-ve-eglence-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/sirketler-hukuku.html",
+      "destination": "/areas/ticaret-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/tahkim-hukuku.html",
+      "destination": "/areas/dava-ve-uyusmazlik-cozumu.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/tarim-ve-hayvancilik-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/telekomunikasyon-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/tuketici-finansmani-hukuku.html",
+      "destination": "/areas/tuketici-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/uluslararasi-hukuk.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/uluslararasi-ticaret-hukuku.html",
+      "destination": "/areas/ticaret-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/uluslararasi-yatirim-hukuku.html",
+      "destination": "/areas/yatirim-surecleri-birlesme-ve-devralmalar.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/uzay-ve-havacilik-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/yabancilar-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/yapay-zeka-ve-robot-hukuku.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/yenilenebilir-enerji-hukuku.html",
+      "destination": "/practice-areas.html",
       "permanent": true
     }
   ]

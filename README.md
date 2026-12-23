@@ -3,7 +3,7 @@
 Statik site, bağımlılık yok.
 
 - `site/`: üretilen dosyalar, depoya eklenmez. Vercel her yayında `node build.mjs` ile yeniden üretir (`vercel.json`).
-- `src/`: stil, hareketler, fotoğraflar, yazı tipleri ve `alanlar.json` (64 faaliyet alanı).
+- `src/`: stil, hareketler, fotoğraflar, yazı tipleri ve `alanlar.json` (15 faaliyet alanı, sitedeki sırayla).
 - `build.mjs`: metinler, ekip ve iletişim bilgileri burada. Değişiklikten sonra `node build.mjs` çalıştırın.
 
 Eski sitedeki sayfa adreslerinin hepsi aynen korunmuştur.
