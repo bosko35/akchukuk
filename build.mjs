@@ -12,7 +12,7 @@ const ekip=[
  {id:'alagoz',h:'A',ad:'Alpertunga ALAGÖZ',un:'Av. Arb.',mail:'alperalagoz@akchukuk.com',lis:['İstanbul Üniversitesi Hukuk Fakültesi','2013 - 2017']},
  {id:'kir',h:'K',ad:'Eren KIR',un:'Av.',mail:'eren@akchukuk.com',lis:['İstanbul Üniversitesi Hukuk Fakültesi','2013 - 2017']},
  {id:'can',h:'C',ad:'M. Buğra CAN',un:'Av. Arb.',mail:'mubugracan@akchukuk.com',lis:['Doğuş Üniversitesi Hukuk Fakültesi','2013 - 2017']}]
-const stajyer=[{id:'aydin',ad:'M. Suat AYDIN',lis:['MEF Üniversitesi Hukuk Fakültesi','2020 - 2026']},{id:'kaya',ad:'Özge KAYA',mail:'ozgekaya@akchukuk.com',lis:['Anadolu Üniversitesi Hukuk Fakültesi','2020 - 2026']}]
+const stajyer=[{id:'aydin',ad:'M. Suat AYDIN',mail:'mehmetsuat@akchukuk.com',lis:['MEF Üniversitesi Hukuk Fakültesi','2020 - 2026']},{id:'kaya',ad:'Özge KAYA',mail:'ozgekaya@akchukuk.com',lis:['Anadolu Üniversitesi Hukuk Fakültesi','2020 - 2026']}]
 // Fotoğrafın üzerinde (dokunmatik ekranda adın altında) görünen bilgiler
 const kim=e=>`<dl class="kim" tabindex="0"><div><dt>Bağlı Bulunduğu Baro</dt><dd>İstanbul Barosu</dd></div><div><dt>Lisans</dt><dd>${e.lis.join('<br>')}</dd></div></dl>`
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
