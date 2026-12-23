@@ -12,7 +12,7 @@ const ekip=[
  {id:'alagoz',h:'A',ad:'Alpertunga ALAGÖZ',un:'Av. Arb.',mail:'alperalagoz@akchukuk.com',lis:['İstanbul Üniversitesi Hukuk Fakültesi','2013 - 2017']},
  {id:'kir',h:'K',ad:'Eren KIR',un:'Av.',mail:'eren@akchukuk.com',lis:['İstanbul Üniversitesi Hukuk Fakültesi','2013 - 2017']},
  {id:'can',h:'C',ad:'M. Buğra CAN',un:'Av. Arb.',mail:'mubugracan@akchukuk.com',lis:['Doğuş Üniversitesi Hukuk Fakültesi','2013 - 2017']}]
-const stajyer=[{id:'aydin',ad:'M. Suat AYDIN',lis:['MEF Üniversitesi Hukuk Fakültesi','2020 - 2026']},{id:'kaya',ad:'Özge KAYA',lis:['Anadolu Üniversitesi Hukuk Fakültesi','2020 - 2026']}]
+const stajyer=[{id:'aydin',ad:'M. Suat AYDIN',lis:['MEF Üniversitesi Hukuk Fakültesi','2020 - 2026']},{id:'kaya',ad:'Özge KAYA',mail:'ozgekaya@akchukuk.com',lis:['Anadolu Üniversitesi Hukuk Fakültesi','2020 - 2026']}]
 // Fotoğrafın üzerinde (dokunmatik ekranda adın altında) görünen bilgiler
 const kim=e=>`<dl class="kim" tabindex="0"><div><dt>Bağlı Bulunduğu Baro</dt><dd>İstanbul Barosu</dd></div><div><dt>Lisans</dt><dd>${e.lis.join('<br>')}</dd></div></dl>`
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
@@ -72,7 +72,7 @@ sayfa('team.html','Ekibimiz - AKC Hukuk','AKC Hukuk avukatları: Alpertunga ALAG
 <section class="ph wrap field dark"><h1>${mask('Ekibimiz')}</h1></section>
 <div class="wrap ekip">${ekip.map(e=>`<section class="who" id="${e.id}"><figure><b aria-hidden="true">${e.h}</b><img src="img/${e.id}-${foto}.webp" alt="${e.un} ${e.ad}" style="view-transition-name:p-${e.id}"></figure>
 <h2>${e.ad}</h2><p class="rol">${e.un==='Av.'?'Avukat':'Avukat ve Arabulucu'}</p>${kim(e)}<a class="posta" href="mailto:${e.mail}"><span>${e.mail}</span>${ok}</a></section>`).join('')}</div>
-<section class="wrap staj"><h2 data-r>Stajyer Avukatlar</h2><div>${stajyer.map((e,i)=>`<article id="${e.id}" data-r style="--n:${i}"><figure><img src="img/${e.id}.webp" width="900" height="900" loading="lazy" alt="${e.ad}"></figure><h3>${e.ad}</h3><p>Stajyer Avukat</p>${kim(e)}</article>`).join('')}</div></section>`)
+<section class="wrap staj"><h2 data-r>Stajyer Avukatlar</h2><div>${stajyer.map((e,i)=>`<article id="${e.id}" data-r style="--n:${i}"><figure><img src="img/${e.id}.webp" width="900" height="900" loading="lazy" alt="${e.ad}"></figure><h3>${e.ad}</h3><p>Stajyer Avukat</p>${kim(e)}${e.mail?`<a class="posta" href="mailto:${e.mail}"><span>${e.mail.replace('@','<wbr>@')}</span>${ok}</a>`:''}</article>`).join('')}</div></section>`)
 
 sayfa('practice-areas.html','Faaliyet Alanları - AKC Hukuk','AKC Hukuk bürosunun faaliyet gösterdiği alanlar.',`
 <section class="ph wrap field dark"><h1>${mask('Faaliyet Alanlarımız')}</h1></section>
