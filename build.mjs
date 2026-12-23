@@ -2,7 +2,7 @@
 import {readFileSync,writeFileSync,mkdirSync,rmSync,cpSync} from 'node:fs'
 const R=new URL('.',import.meta.url),D=p=>new URL(p,R)
 const alanlar=JSON.parse(readFileSync(D('src/alanlar.json'),'utf8'))
-const B={tel:['+90 537 910 40 49','+90 543 660 99 91','+90 536 363 05 99'],mail:'info@akchukuk.com',adres:['Atatürk Mah. Ataşehir Bulvarı','42 Ada Gardenya 7/1 Blok, Kat 18, Daire 108','34758 Ataşehir, İstanbul'],saat:'Pazartesi - Cuma, 09.00 - 18.00'}
+const B={tel:['+90 543 660 99 91','+90 536 363 05 99'],mail:'info@akchukuk.com',adres:['Atatürk Mah. Ataşehir Bulvarı','42 Ada Gardenya 7/1 Blok, Kat 18, Daire 108','34758 Ataşehir, İstanbul'],saat:'Pazartesi - Cuma, 09.00 - 18.00'}
 // Portre seti: 'takim' (üçü aynı takım elbise) ya da 'gemini' (kendi kıyafetleri)
 const foto='takim'
 const telh=t=>'tel:'+t.replace(/ /g,'')
