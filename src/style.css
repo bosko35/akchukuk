@@ -148,6 +148,12 @@ h3{font-size:clamp(22px,2vw,28px);line-height:1.2}
 .posta span{min-width:0;overflow-wrap:anywhere}.posta svg{flex:none;width:26px;transition:transform .5s var(--out)}
 .posta:hover,.posta:focus-visible{color:#fff}.posta:hover::before,.posta:focus-visible::before{transform:none}.posta:hover svg{transform:translateX(5px)}
 
+/* Stajyer avukatlar: ortaklarla aynı sütun genişliği, harfsiz kare portre */
+.staj{padding-bottom:clamp(80px,11vw,170px)}
+.staj>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(20px,2.4vw,40px);margin-top:clamp(28px,3.4vw,52px)}
+.staj figure{background:var(--mist)}.staj img{display:block;width:100%;height:auto}
+.staj h3{margin-top:22px}.staj p{margin-top:6px;font-weight:600;color:var(--accent)}
+
 /* Alan listesi */
 .find{position:sticky;top:var(--head);z-index:10;background:var(--paper);padding-block:18px;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
 .find label{flex:1 1 300px;font-weight:600}
@@ -229,10 +235,11 @@ details p{padding-bottom:26px;max-width:62ch}
   .row{grid-template-columns:minmax(0,1fr) 32px}.row span{grid-column:1/-1;grid-row:2}
   .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
   .who{margin-bottom:64px}.who:last-child{margin-bottom:0}
+  .staj>div{grid-template-columns:repeat(2,minmax(0,1fr))}
   .con-f{padding-left:var(--gut)}
   .track b{font-size:min(38vw,40vh)}
 }
-@media(max-width:520px){.vals,.svc,.con-f form{grid-template-columns:minmax(0,1fr)}.vals li{min-height:190px}.svc li{min-height:0}.btns .btn{width:100%}.find{position:static}}
+@media(max-width:520px){.staj>div{gap:32px 12px}.staj h3{font-size:20px;margin-top:16px}.vals,.svc,.con-f form{grid-template-columns:minmax(0,1fr)}.vals li{min-height:190px}.svc li{min-height:0}.btns .btn{width:100%}.find{position:static}}
 @media(max-height:560px){.file,.files-h{position:static}.stack{gap:24px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}

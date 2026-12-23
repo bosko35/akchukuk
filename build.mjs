@@ -12,6 +12,7 @@ const ekip=[
  {id:'alagoz',h:'A',ad:'Alpertunga Alagöz',un:'Av. Arb.',mail:'alperalagoz@akchukuk.com'},
  {id:'kir',h:'K',ad:'Eren Kır',un:'Av.',mail:'eren@akchukuk.com'},
  {id:'can',h:'C',ad:'M. Buğra Can',un:'Av. Arb.',mail:'mubugracan@akchukuk.com'}]
+const stajyer=[{id:'aydin',ad:'M. Suat Aydın'},{id:'kaya',ad:'Özge Kaya'}]
 const gruplar={
  'Kişi, aile ve miras':'aile-hukuku miras-hukuku medeni-hukuk ozel-hukuk borclar-hukuku tuketici-hukuku yabancilar-hukuku goc-ve-siginma-hukuku insan-haklari-hukuku saglik-ve-tip-hukuku egitim-hukuku',
  'Şirketler, ticaret ve çalışma hayatı':'ticaret-hukuku sirketler-hukuku is-hukuku mobbing-hukuku e-ticaret-hukuku rekabet-hukuku fikri-ve-sinai-mulkiyet-hukuku uluslararasi-ticaret-hukuku uluslararasi-yatirim-hukuku lojistik-ve-ulastirma-hukuku gida-hukuku gastronomi-ve-restoran-hukuku tarim-ve-hayvancilik-hukuku eglence-medya-ve-telif-hukuku spor-ve-eglence-hukuku',
@@ -58,7 +59,7 @@ function sayfa(yol,baslik,aciklama,govde,{cagri=true}={}){
 }
 
 rmSync(D('site/'),{recursive:true,force:true});mkdirSync(D('site/areas/'),{recursive:true})
-for(const f of ['fonts/archivo-latin-wght-normal.woff2','fonts/archivo-latin-ext-wght-normal.woff2',...ekip.map(e=>`img/${e.id}-${foto}.webp`),'style.css','site.js'])cpSync(D('src/'+f),D('site/'+f),{recursive:true})
+for(const f of ['fonts/archivo-latin-wght-normal.woff2','fonts/archivo-latin-ext-wght-normal.woff2',...ekip.map(e=>`img/${e.id}-${foto}.webp`),...stajyer.map(e=>`img/${e.id}.webp`),'style.css','site.js'])cpSync(D('src/'+f),D('site/'+f),{recursive:true})
 writeFileSync(D('site/img/ikon.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#10213c" d="M0 0h48v48H0z"/><path fill="#fff" d="M9 10h6v28H9zM21 10h6v28h-6zM33 10h6v28h-6z"/></svg>')
 
 const one=[['ticaret-hukuku','Ticari sözleşmeler, şirket birleşme ve devralmaları ile ticari işlemlerde danışmanlık.'],['is-hukuku','İşçi ve işveren ilişkisinden doğan uyuşmazlıklar, iş sözleşmeleri ve toplu iş hukuku.'],['idare-hukuku','İdari davaların yürütülmesi, idari eylem ve işlemlere karşı hukuki koruma.'],['gayrimenkul-ve-emlak-hukuku','Taşınmaz alım satımı, finansman, inşaat, irtifak ve ipotekle ilgili işlemler ve davalar.'],['miras-hukuku','Mirasçıların hakları ve terekeye ilişkin işlemlerde danışmanlık.'],['aile-hukuku','Boşanma, velayet, nafaka ve mal rejimi konularında hukuki destek.']]
@@ -77,10 +78,11 @@ sayfa('about.html','Hakkımızda - AKC Hukuk','AKC Hukuk hakkında: vizyon, misy
 <section class="sec wrap two"><div data-r><h2>Vizyonumuz</h2><p>Hukuki hizmeti uluslararası standartlarda sunmak ve müvekkillerimizin güvendiği bir hukuk bürosu olmayı sürdürmek.</p></div><div data-r style="--n:1"><h2>Misyonumuz</h2><p>Müvekkillerimizin hukuki ihtiyaçlarını pratik çözümlerle karşılamak, haklarını etik kurallara bağlı kalarak korumak ve temsil etmek.</p></div></section>
 <section class="wrap" style="padding-bottom:clamp(80px,11vw,170px)"><h2 data-r>Değerlerimiz</h2><ul class="vals">${[['Adalet','Her müvekkilimizin hakkını adil bir yaklaşımla koruruz.'],['Güven','Şeffaf ve uzun vadeli ilişkiler kurarız.'],['Yenilikçilik','Hukuk alanındaki gelişmeleri takip ederiz.'],['İş birliği','Dosyaları ekip olarak ele alırız.']].map(([h,p],i)=>`<li data-r style="--n:${i}"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul></section>`)
 
-sayfa('team.html','Ekibimiz - AKC Hukuk','AKC Hukuk avukatları: Alpertunga Alagöz, Eren Kır ve M. Buğra Can.',`
+sayfa('team.html','Ekibimiz - AKC Hukuk','AKC Hukuk avukatları: Alpertunga Alagöz, Eren Kır ve M. Buğra Can; stajyer avukatlar M. Suat Aydın ve Özge Kaya.',`
 <section class="ph wrap field dark"><h1>${mask('Üç kurucu ortak')}</h1></section>
 <div class="wrap ekip">${ekip.map(e=>`<section class="who" id="${e.id}"><figure><b aria-hidden="true">${e.h}</b><img src="img/${e.id}-${foto}.webp" alt="${e.un} ${e.ad}" style="view-transition-name:p-${e.id}"></figure>
-<h2>${e.ad}</h2><p class="rol">Kurucu ortak, ${e.un==='Av.'?'avukat':'avukat ve arabulucu'}</p><a class="posta" href="mailto:${e.mail}"><span>${e.mail}</span>${ok}</a></section>`).join('')}</div>`)
+<h2>${e.ad}</h2><p class="rol">Kurucu ortak, ${e.un==='Av.'?'avukat':'avukat ve arabulucu'}</p><a class="posta" href="mailto:${e.mail}"><span>${e.mail}</span>${ok}</a></section>`).join('')}</div>
+<section class="wrap staj"><h2 data-r>Stajyer avukatlar</h2><div>${stajyer.map((e,i)=>`<article id="${e.id}" data-r style="--n:${i}"><figure><img src="img/${e.id}.webp" width="900" height="900" loading="lazy" alt="${e.ad}"></figure><h3>${e.ad}</h3><p>Stajyer avukat</p></article>`).join('')}</div></section>`)
 
 sayfa('practice-areas.html','Faaliyet alanları - AKC Hukuk','AKC Hukuk bürosunun faaliyet gösterdiği alanlar.',`
 <section class="ph wrap field dark"><h1>${mask('Faaliyet alanlarımız')}</h1></section>
