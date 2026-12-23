@@ -1,6 +1,4 @@
-.vscode/
-*.zip
-*.ps1
-rebuild_and_fix_areas.js
-*.js.map
+site/
 node_modules/
+.vercel/
+.DS_Store

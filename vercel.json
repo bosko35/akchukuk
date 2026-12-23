@@ -1,0 +1,119 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "site",
+  "redirects": [
+    {
+      "source": "/practice-area-detail.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/index.html",
+      "destination": "/practice-areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/adli-bilisim-ve-dijital-kriminalistik-hukuku.html",
+      "destination": "/areas/adli-bilisim-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/cevre-hukuku.html",
+      "destination": "/areas/cevre-ve-iklim-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/fikri-mulkiyet-hukuku.html",
+      "destination": "/areas/fikri-ve-sinai-mulkiyet-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/goc-ve-vatandaslik-hukuku.html",
+      "destination": "/areas/goc-ve-siginma-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/idare-ve-vergi-hukuku.html",
+      "destination": "/areas/idare-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/insaat-ve-gayrimenkul-hukuku.html",
+      "destination": "/areas/gayrimenkul-ve-emlak-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/is-sagligi-ve-guvenligi-hukuku.html",
+      "destination": "/areas/is-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/is-ve-sosyal-guvenlik-hukuku.html",
+      "destination": "/areas/is-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/marka-ve-patent-hukuku.html",
+      "destination": "/areas/fikri-ve-sinai-mulkiyet-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/medya-ve-eglence-hukuku.html",
+      "destination": "/areas/eglence-medya-ve-telif-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/saglik-hukuku.html",
+      "destination": "/areas/saglik-ve-tip-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/saglik-ve-ilac-hukuku.html",
+      "destination": "/areas/saglik-ve-tip-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/sermaye-piyasalari-hukuku.html",
+      "destination": "/areas/bankacilik-ve-finans-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/sirket-birlesme-ve-devralmalar-hukuku.html",
+      "destination": "/areas/sirketler-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/sozlesmeler-hukuku.html",
+      "destination": "/areas/borclar-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/spor-hukuku.html",
+      "destination": "/areas/spor-ve-eglence-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/tahkim-ve-uluslararasi-uyusmazlik-cozumu.html",
+      "destination": "/areas/tahkim-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/ulastirma-ve-lojistik-hukuku.html",
+      "destination": "/areas/lojistik-ve-ulastirma-hukuku.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas/yabancilar-ve-vatandaslik-hukuku.html",
+      "destination": "/areas/yabancilar-hukuku.html",
+      "permanent": true
+    }
+  ]
+}
